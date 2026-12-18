@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
     <applicationVisibilities><application>QuickDeal</application><visible>true</visible></applicationVisibilities>
+    <classAccesses><apexClass>OrderSummaryController</apexClass><enabled>true</enabled></classAccesses>
     <description>Warehouse: read-only access to Orders, Order Items and Products. Record visibility comes from sharing (sharing rule + manual share).</description>
     <fieldPermissions><editable>false</editable><field>Order__c.Account__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>false</editable><field>Order__c.Bulk_Notes__c</field><readable>true</readable></fieldPermissions>

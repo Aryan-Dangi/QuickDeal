@@ -1,0 +1,36 @@
+<template>
+    <lightning-card title="Order Summary" icon-name="standard:orders">
+        <template lwc:if={summary}>
+            <div class="slds-p-horizontal_medium slds-p-bottom_small">
+                <div class="slds-text-heading_small slds-m-bottom_x-small">
+                    <strong>{summary.orderName}</strong>
+                    <lightning-badge label={summary.priority} class={priorityClass}></lightning-badge>
+                </div>
+                <p class="summary-line slds-text-body_regular">{summaryLine}</p>
+                <dl class="slds-dl_horizontal slds-m-top_small">
+                    <dt class="slds-dl_horizontal__label slds-text-color_weak">Items</dt>
+                    <dd class="slds-dl_horizontal__detail">{summary.itemCount}</dd>
+                    <dt class="slds-dl_horizontal__label slds-text-color_weak">Gross</dt>
+                    <dd class="slds-dl_horizontal__detail">{grossText}</dd>
+                    <dt class="slds-dl_horizontal__label slds-text-color_weak">Discount</dt>
+                    <dd class="slds-dl_horizontal__detail">{discountText}</dd>
+                    <dt class="slds-dl_horizontal__label slds-text-color_weak">Net</dt>
+                    <dd class="slds-dl_horizontal__detail"><strong>{netText}</strong></dd>
+                </dl>
+            </div>
+            <lightning-datatable
+                key-field="id"
+                data={rows}
+                columns={columns}
+                hide-checkbox-column
+                column-widths-mode="auto">
+            </lightning-datatable>
+        </template>
+        <template lwc:elseif={errorMessage}>
+            <p class="slds-p-horizontal_medium slds-text-color_error">{errorMessage}</p>
+        </template>
+        <template lwc:else>
+            <lightning-spinner alternative-text="Loading order summary" size="small"></lightning-spinner>
+        </template>
+    </lightning-card>
+</template>
