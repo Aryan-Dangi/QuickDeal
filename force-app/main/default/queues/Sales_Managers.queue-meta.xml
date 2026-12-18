@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Queue xmlns="http://soap.sforce.com/2006/04/metadata">
+    <doesSendEmailToMembers>true</doesSendEmailToMembers>
+    <name>Sales Managers</name>
+    <queueMembers><roles><role>Sales_Manager</role></roles></queueMembers>
+    <queueSobject><sobjectType>Order__c</sobjectType></queueSobject>
+</Queue>

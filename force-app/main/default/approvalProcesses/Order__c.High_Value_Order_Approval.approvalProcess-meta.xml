@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ApprovalProcess xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <allowRecall>true</allowRecall>
+    <allowedSubmitters><type>allInternalUsers</type></allowedSubmitters>
+    <approvalPageFields>
+        <field>Name</field>
+        <field>Account__c</field>
+        <field>Status__c</field>
+        <field>Total_Amount__c</field>
+        <field>Discount_Percent__c</field>
+        <field>Net_Amount__c</field>
+        <field>Priority_Label__c</field>
+        <field>Owner</field>
+    </approvalPageFields>
+    <approvalStep>
+        <allowDelegate>false</allowDelegate>
+        <assignedApprover>
+            <approver><name>Sales_Managers</name><type>queue</type></approver>
+            <whenMultipleApprovers>FirstResponse</whenMultipleApprovers>
+        </assignedApprover>
+        <description>Sales Manager (Sales Managers queue = Sales Manager role) approves the High Value order.</description>
+        <label>Sales Manager Approval</label>
+        <name>Sales_Manager_Approval</name>
+    </approvalStep>
+    <description>R7a: High Value orders (Net &gt;= 100,000) submitted for approval need Sales Manager approval. Approve: Status = Approved. Reject: Status = Draft.</description>
+    <emailTemplate>unfiled$public/High_Value_Order_Approval_Request</emailTemplate>
+    <enableMobileDeviceAccess>false</enableMobileDeviceAccess>
+    <entryCriteria>
+        <formula>AND( ISPICKVAL( Status__c, &quot;Submitted&quot; ), Net_Amount__c &gt;= 100000 )</formula>
+    </entryCriteria>
+    <finalApprovalActions><action><name>Set_Status_Approved</name><type>FieldUpdate</type></action></finalApprovalActions>
+    <finalApprovalRecordLock>false</finalApprovalRecordLock>
+    <finalRejectionActions><action><name>Set_Status_Draft</name><type>FieldUpdate</type></action></finalRejectionActions>
+    <finalRejectionRecordLock>false</finalRejectionRecordLock>
+    <label>High Value Order Approval</label>
+    <recordEditability>AdminOnly</recordEditability>
+    <showApprovalHistory>true</showApprovalHistory>
+</ApprovalProcess>

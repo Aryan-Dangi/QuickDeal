@@ -1,0 +1,9 @@
+A High Value order needs your approval.
+
+Order: {!Order__c.Name}
+Account: {!Order__c.Account__c}
+Net Amount: {!Order__c.Net_Amount__c}
+Priority: {!Order__c.Priority_Label__c}
+Submitted by: {!Order__c.LastModifiedBy}
+
+Review and approve or reject: {!ApprovalRequest.Internal_URL}

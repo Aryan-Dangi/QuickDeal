@@ -33,4 +33,5 @@
     <recordTypeVisibilities><recordType>Order__c.Standard_Order</recordType><visible>true</visible></recordTypeVisibilities>
     <tabSettings><tab>Order__c</tab><visibility>Visible</visibility></tabSettings>
     <tabSettings><tab>Product__c</tab><visibility>Visible</visibility></tabSettings>
+    <userPermissions><enabled>true</enabled><name>RunFlow</name></userPermissions>
 </PermissionSet>
