@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSetGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Sales managers: everything in Sales_Team (Order_Entry with Delete on Order muted) plus Order_Approver. A PSG cannot contain another PSG, so Sales_Team's contents are repeated here.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Sales Manager Access</label>
+    <mutingPermissionSets>Sales_Manager_Access_Muting</mutingPermissionSets>
+    <permissionSets>Order_Entry</permissionSets>
+    <permissionSets>Order_Approver</permissionSets>
+    <status>Updated</status>
+</PermissionSetGroup>

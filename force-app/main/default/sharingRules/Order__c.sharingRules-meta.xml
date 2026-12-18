@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingCriteriaRules>
+        <fullName>Share_Approved_Orders_with_Warehouse</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>Approved orders are shared read-only with the Warehouse Team public group.</description>
+        <label>Share Approved Orders with Warehouse</label>
+        <sharedTo><group>Warehouse_Team</group></sharedTo>
+        <criteriaItems><field>Status__c</field><operation>equals</operation><value>Approved</value></criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+</SharingRules>

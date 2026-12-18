@@ -1,0 +1,4 @@
+SR share: ORD-1003 -> Aryan Dangi All Owner
+SR share: ORD-1003 -> Warehouse Team Read Rule
+SR Ravi sees ORD-1003 edit=false
+SR Ravi sees ORD-1005 edit=false
