@@ -1,0 +1,2 @@
+Bulk_Order: Approved Draft Shipped Submitted 
+Standard_Order: Approved Cancelled Draft Shipped Submitted 

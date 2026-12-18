@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Profile xmlns="http://soap.sforce.com/2006/04/metadata">
+    <applicationVisibilities><application>QuickDeal</application><default>false</default><visible>true</visible></applicationVisibilities>
+    <custom>false</custom>
+    <fieldPermissions><editable>false</editable><field>Order__c.Account_Industry__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Order__c.Days_Open__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Order__c.Priority_Label__c</field><readable>true</readable></fieldPermissions>
+    <layoutAssignments><layout>Order__c-Order - Standard Layout</layout></layoutAssignments>
+    <layoutAssignments><layout>Order__c-Order - Standard Layout</layout><recordType>Order__c.Standard_Order</recordType></layoutAssignments>
+    <layoutAssignments><layout>Order__c-Order - Bulk Layout</layout><recordType>Order__c.Bulk_Order</recordType></layoutAssignments>
+    <recordTypeVisibilities><default>true</default><recordType>Order__c.Standard_Order</recordType><visible>true</visible></recordTypeVisibilities>
+    <recordTypeVisibilities><default>false</default><recordType>Order__c.Bulk_Order</recordType><visible>true</visible></recordTypeVisibilities>
+    <tabVisibilities><tab>Product__c</tab><visibility>DefaultOn</visibility></tabVisibilities>
+</Profile>
