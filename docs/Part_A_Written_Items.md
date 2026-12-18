@@ -1,0 +1,41 @@
+# QuickDeal – Part A written items (drafts)
+
+## A1 note – cascade delete and Lookup vs Master-Detail
+- Deleting an **Order__c** deletes all its Order_Item__c records (Order__c is the primary master-detail parent).
+- Deleting a **Product__c** also deletes every Order_Item__c that references it (Product__c is the secondary master-detail parent), which would silently change past order totals; in practice products are deactivated (Active__c = false), not deleted.
+- **Account__c** is a Lookup, not Master-Detail: orders need their own owner and Private sharing (A4), and an Account deletion must not wipe order history. A Master-Detail would make orders inherit the Account's owner/sharing and cascade-delete with it.
+
+## A6 migration note – Workflow Rules / Process Builder to Flow
+Salesforce no longer allows new Workflow Rules or Process Builder processes, and support for them ended on 31 Dec 2025; existing ones still run and can be viewed and updated, but all new automation belongs in Flow.
+The legacy rule **Order Shipped** (Status = Shipped → field update Shipped Date = today, email alert to the customer) becomes one **record-triggered flow** on Order__c: entry condition Status = Shipped, "only when a record is updated to meet the condition".
+The field update moves to a **fast field update (before-save)** or an Update Records element setting Shipped Date = TODAY(); the email alert is reused through a **Send Email Alert** action in an after-save path.
+A Process Builder **scheduled action** (e.g. follow up 3 days after shipping) becomes a **scheduled path** on the same flow ("3 days after Shipped Date"), so time-based logic lives next to the immediate logic.
+The **Migrate to Flow** tool (Setup → Migrate to Flow) converts a Workflow Rule or Process Builder process into a draft flow; use it for simple rules to get a tested starting point, then review, test in a sandbox, activate the flow and deactivate the old rule. Complex processes with many criteria are usually better redesigned (and consolidated per object) rather than converted one-to-one.
+
+## A9 – when to choose GraphQL over SOQL/SOSL
+Choose the **GraphQL API** when a client (LWC, mobile or external app) needs several related objects in one round trip, shaped to exactly the fields it needs, with pagination and FLS/sharing enforced by the UI API layer.
+Use **SOQL** for precise queries on known objects and relationships, especially inside Apex.
+Use **SOSL** for text search across many objects and fields at once (e.g. "Nova" across Account names).
+
+## A12 – Change Sets vs VS Code/CLI vs Copado
+- **Change Sets**: point-and-click, only between connected orgs of the same production (sandbox → prod); no version control, no rollback, components re-selected by hand each time; fine for small admin changes.
+- **VS Code + Salesforce CLI**: metadata as source in Git (this project), repeatable `sf project deploy start/validate` to any authorised org (sandbox, Dev Edition, prod), test execution and validation-only deploys; scriptable in CI, but the team owns the process and tooling.
+- **Copado**: a DevOps platform on top of Git: **user stories** bundle the metadata for one change, **promotions** move stories through a **pipeline** (Dev → QA → UAT → Prod) with approvals, quality gates, back-promotion and audit trail; best for teams and regulated release management. (Copado was not used here – no trainer access.)
+
+## A12 – Deployment record
+- Source: SFDX project `force-app/main/default`, manifest `manifest/package.xml` (Account object definition excluded so the target org's Account settings are not overwritten; `Account.Customer_Code__c` is included).
+- Second org: Developer Edition alias `PlayArena`.
+- Validation-only deploy (no changes made): **Succeeded**, 10/10 tests passed, coverage OrderTrigger 100%, OrderTriggerHandler 98%, InsufficientStockException 100%, OrderSummaryController 100%. Output: `evidence/A12_validation_PlayArena.txt`.
+- Actual deploy: **pending owner approval**. Command:
+  `sf project deploy start -o PlayArena -x manifest/package.xml -l RunSpecifiedTests -t OrderTriggerTest -t OrderSummaryControllerTest`
+- Data-only items are not metadata and are not deployed: users (A4), manual share, seed data, Sales Cloud records (scripts in `scripts/apex/`).
+
+## A12 – AI-assisted development log
+| ADLC stage | Tool | Prompt (summary) | What the AI produced | How it was checked / improved |
+|---|---|---|---|---|
+| Plan | Claude Code (VS Code) | Audit the SFDX project and `QuickDeal` org against the assessment before changing anything; don't recreate A1/A2; don't confuse standard Order/Product2 with Order__c/Product__c. | Retrieved metadata, record counts and control totals; list of naming differences (Order_Reference__c, Stock_Quantity__c, Discount_Percent__c is Percent). | Control totals compared with Section 2 (6 / 11 / 66 / 484,500 / 403,550) – all matched; kept existing names instead of renaming. |
+| Design / Build | Claude Code | Build A4 security: minimum-access profile, permission sets, muting PSGs, OWD Private, sharing rule, users. | Metadata + user-creation script. | Ran `UserRecordAccess`/FieldPermissions verification: found the Metadata-API profile had been cloned from Standard Platform User (Edit on Discount %, CRUD on Account) – rebuilt it as true minimum access and re-verified (Meera Discount read-only, no Delete). Found user insert failing on CRM Content licence – disabled that flag. |
+| Build | Claude Code | Bulkified after-update handler for R6: ≤2 SOQL, 1 DML, running stock map, all-or-nothing per order, custom exception message format. | OrderTrigger, OrderTriggerHandler, InsufficientStockException. | Ran the 4 A7 scenarios against live data inside savepoints (rolled back): 110/190, Laptop 40/50 error with P003 unchanged, ORD-A ok / ORD-B 15/25 under partial success, no change on Submitted. |
+| Test | Claude Code | OrderTriggerTest with @TestSetup and the 5 required methods, meaningful assertions, ≥90% coverage. | 9 test methods incl. all-or-nothing, partial-success, no double deduction; Limits assertions in the 200-order test. | All pass; coverage trigger 100%, handler 98%. |
+| Deploy | Claude Code | Validate deployment of the whole project to the second org with tests. | Manifest + validation deploy. | Validation failed: OrderSummaryController (WITH USER_MODE) had no FLS in a fresh org because A1 field access had been granted only via UI. Fixed by source-tracking Admin field permissions; re-validation succeeded 10/10. |
+| Build (Flow) | Agentforce for Admins | *Pending – to be done by the trainee in the org UI (e.g. ask Agentforce to draft the Net Amount decision or the Days_Open formula) and recorded here with the actual prompt and review.* | | |

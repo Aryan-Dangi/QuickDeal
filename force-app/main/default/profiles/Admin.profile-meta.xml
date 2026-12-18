@@ -3,8 +3,27 @@
     <applicationVisibilities><application>QuickDeal</application><default>false</default><visible>true</visible></applicationVisibilities>
     <custom>false</custom>
     <fieldPermissions><editable>false</editable><field>Order__c.Account_Industry__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Order__c.Account__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Order__c.Bulk_Notes__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Order__c.Cancel_Reason__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>false</editable><field>Order__c.Days_Open__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Order__c.Discount_Percent__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Order__c.Item_Count__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Order__c.Net_Amount__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Order__c.Order_Date__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Order__c.Order_Reference__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>false</editable><field>Order__c.Priority_Label__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Order__c.Status__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Order__c.Total_Amount__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Order_Item__c.Line_Total__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Order_Item__c.Quantity__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Order_Item__c.Unit_Price__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Product__c.Active__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Product__c.Category__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Product__c.Product_Code__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Product__c.Stock_Quantity__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Product__c.Unit_Price__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Account.Customer_Code__c</field><readable>true</readable></fieldPermissions>
     <layoutAssignments><layout>Order__c-Order - Standard Layout</layout></layoutAssignments>
     <layoutAssignments><layout>Order__c-Order - Standard Layout</layout><recordType>Order__c.Standard_Order</recordType></layoutAssignments>
     <layoutAssignments><layout>Order__c-Order - Bulk Layout</layout><recordType>Order__c.Bulk_Order</recordType></layoutAssignments>
