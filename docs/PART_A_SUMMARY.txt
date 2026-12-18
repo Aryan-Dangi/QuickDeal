@@ -1,0 +1,169 @@
+QUICKDEAL - PART A (SALESFORCE) - WORK SUMMARY
+==============================================
+Org alias : QuickDeal (Developer Edition)
+Project   : C:\SalesforceProjects\QuickDeal  (SFDX, metadata in force-app\main\default)
+Git       : local repo, branch main, 10 commits  -> check: git log --oneline
+Status    : A1-A11 built and verified; A12 test deployment passed, real deploy pending
+UI tip    : open the App Launcher, choose the "QuickDeal" app (Orders, Products, Accounts, Reports, Dashboards)
+
+Format: [what was done]  ->  where to check it
+
+
+A1 - DATA MODEL (built earlier by you, only verified here)
+----------------------------------------------------------
+- Account.Customer_Code__c, Product__c, Order__c, Order_Item__c (junction), roll-ups Total_Amount__c / Item_Count__c
+    -> Setup > Object Manager > Order > Fields & Relationships  |  Setup > Schema Builder
+- Not changed: Order_Reference__c, Stock_Quantity__c, Discount_Percent__c (Percent type)
+    -> same place; formulas were written to suit these names/types
+- Cascade delete and Lookup note (draft)
+    -> docs\Part_A_Written_Items.md (section A1)
+
+
+A2 - DATA LOAD (built earlier by you, only verified here)
+---------------------------------------------------------
+- 4 Accounts, 6 Products, 6 Orders, 11 Items; 66 units; gross 484,500; net (excl. Cancelled) 403,550
+    -> Orders tab > list view "All"  |  Reports > QuickDeal Reports > Orders by Status (grand total 484,500)
+
+
+A3 - FORMULA FIELDS & VALIDATION RULES
+--------------------------------------
+- Net_Amount__c (already existed), Priority_Label__c, Days_Open__c, Account_Industry__c
+    -> Object Manager > Order > Fields & Relationships  |  open ORD-1001 > Amounts section
+- Validation rules Discount_Range, Cancellation_Reason_Required (Order) and Quantity_Greater_Than_Zero (Order Item)
+    -> Object Manager > Order > Validation Rules  |  Object Manager > Order Item > Validation Rules
+- 6 test cases (3 blocked, 3 saved; all rolled back)
+    -> evidence\A3_validation_results.txt  |  script: scripts\apex\a3_validation_tests.apex
+
+
+A4 - SECURITY & ACCESS
+----------------------
+- Roles: Sales Manager > Sales Rep, Warehouse
+    -> Setup > Roles
+- Users Meera Nair (Sales Rep), Karthik Kumar (Sales Manager, Meera's manager) and Ravi Shankar (Warehouse), all on the Salesforce Platform licence
+    -> Setup > Users  (log in as each: click "Login" next to the user)
+- Baseline profile "QuickDeal Minimum Access" (no object access)
+    -> Setup > Profiles > QuickDeal Minimum Access
+- Permission sets Order_Entry, Order_Approver and Warehouse_Access
+    -> Setup > Permission Sets
+- Permission set groups Sales_Team and Sales_Manager_Access, each with a muting set that removes Delete on Order
+    -> Setup > Permission Set Groups > open group > Muting Permission Set
+- Discount % read-only for the Sales Team, editable for Managers
+    -> Permission Sets > Order_Entry / Order_Approver > Object Settings > Orders
+- Order OWD = Private
+    -> Setup > Sharing Settings > Order
+- Public group "Warehouse Team" (member: Ravi) and a sharing rule giving it read access to Approved orders
+    -> Setup > Public Groups  |  Sharing Settings > Order Sharing Rules
+- Manual share of ORD-1005 with Ravi (Read); ORD-1002 owner changed to Meera
+    -> ORD-1005 > Sharing button  |  ORD-1002 > Owner field
+- Access verified per user (UserRecordAccess)
+    -> evidence\A4_access_verification.txt, evidence\A4_sharing_rule_check.txt
+    -> scripts: scripts\apex\a4_create_users.apex, a4_owner_and_manual_share.apex, a4_verify_access.apex
+
+
+A5 - PAGE LAYOUTS & RECORD TYPES
+--------------------------------
+- Record types "Standard Order" (5 statuses) and "Bulk Order" (4 statuses, no Cancelled)
+    -> Object Manager > Order > Record Types  |  evidence\A5_record_type_picklists.txt
+- Layouts "Order - Standard Layout" and "Order - Bulk Layout" (the Bulk layout adds a Bulk Handling section with Bulk_Notes__c)
+    -> Object Manager > Order > Page Layouts
+- Compact layout "Order Compact" (Name, Account, Status, Net Amount, Priority Label), set as primary
+    -> Object Manager > Order > Compact Layouts  |  highlights panel on any order
+- Activities enabled on Order (needed for the A6 tasks)
+    -> Object Manager > Order > Details
+
+
+A6 - FLOWS, APPROVAL, MIGRATION
+-------------------------------
+- Auto-launched flow "Create Follow-up Task" (inputs OrderId, Subject, Priority, DueDays)
+    -> Setup > Flows > Create Follow-up Task
+- Record-triggered flow "Order - Submitted Follow-up": High Value = High priority, due +1 day, auto-submits for approval; others = Normal, due +3 days
+    -> Setup > Flows > Order - Submitted Follow-up
+- Screen flow "Cancel Order" (reason required, then a confirmation screen) plus a "Cancel Order" button on the Order page
+    -> Setup > Flows > Cancel Order  |  any order page > Cancel Order button
+- Approval process "High Value Order Approval" (Submitted and Net >= 100,000). Approver: the Sales Managers queue (Sales Manager role). Email template. Approve = Approved, Reject = Draft
+    -> Setup > Approval Processes > Order  |  Setup > Queues > Sales Managers
+- Email template "High Value Order Approval Request"
+    -> Setup > Classic Email Templates (Unfiled Public)
+- Results: ORD-1002 Normal task due +3; ORD-1001 High task due +1, submitted, approved; ORD-1003 rejected = Draft (rolled back)
+    -> evidence\A6_flow_approval_results.txt  |  scripts\apex\a6_flow_approval_tests.apex
+- Migration note (draft)
+    -> docs\Part_A_Written_Items.md (section A6)
+- PENDING (you): test the Cancel Order flow in the UI; use Agentforce for Admins and add it to the AI log
+
+
+A7 - APEX TRIGGER
+-----------------
+- OrderTrigger (after update, no logic), OrderTriggerHandler.handleShipped, InsufficientStockException
+    -> force-app\main\default\triggers\OrderTrigger.trigger  |  classes\OrderTriggerHandler.cls  |  classes\InsufficientStockException.cls
+- 2 SOQL, 1 DML, running stock map, all-or-nothing per order, addError + System.debug ERROR
+    -> classes\OrderTriggerHandler.cls (comments at the top)
+- 4 scenarios: ORD-1002 gives 110/190; ORD-1008 blocked (40/50); ORD-A/ORD-B gives 15 left and the 15/25 error; Submitted gives no change
+    -> evidence\A7_trigger_scenarios.txt  |  scripts\apex\a7_trigger_scenarios.apex
+
+
+A8 - APEX TESTS
+---------------
+- OrderTriggerTest: @TestSetup plus the 5 required tests and 3 extra; trigger 100%, handler 98%
+    -> classes\OrderTriggerTest.cls  |  evidence\A8_test_run\  |  Setup > Apex Test Execution
+    -> rerun: sf apex run test -o QuickDeal -n OrderTriggerTest -c -r human
+
+
+A9 - SOQL, SOSL, GRAPHQL
+------------------------
+- 4 SOQL queries (high value, parent-to-child, child-to-parent, aggregate) and 1 SOSL query (Nova)
+    -> scripts\soql\A9_*.soql / .sosl  |  evidence\A9_query_results.txt
+- SOSL for Execute Anonymous, with the 3-line GraphQL comment
+    -> scripts\apex\a9_sosl_search.apex  |  docs\Part_A_Written_Items.md (section A9)
+
+
+A10 - REPORTS, DASHBOARD, SALES CLOUD
+-------------------------------------
+- Reports: High Value Orders (tabular), Orders by Status (summary + donut), Industry by Status (matrix), plus 2 dashboard source reports (Cancelled excluded)
+    -> Reports > All Folders > QuickDeal Reports  |  evidence\A10_report_results.txt
+- Dashboard "QuickDeal Sales Overview": metric 403,550, donut, bar (Apex 127,300 / Nova 114,750 / BrightEdge 85,500 / Orion 76,000), table of the 2 High Value orders; runs as the logged-in user (dynamic)
+    -> Dashboards > All Folders > QuickDeal Dashboards
+- Sales Cloud: Campaign "Nov Tech Refresh", Lead Kavya Rao converted to Account Zenith Logistics, Contact and Opportunity "Zenith Logistics - Laptop Refresh"; 10 x Laptop Pro 14 = 650,000, stage Prospecting
+    -> Opportunities tab (Sales app)  |  Campaigns tab  |  evidence\A10_sales_cloud.txt  |  scripts\apex\a10_sales_cloud.apex
+- Note: amounts show "$" because the org currency is USD (values are correct)
+
+
+A11 - LIGHTNING PAGE & LWC
+--------------------------
+- Apex OrderSummaryController.getSummary (cacheable) plus a test class (100%)
+    -> classes\OrderSummaryController.cls, OrderSummaryControllerTest.cls  |  evidence\A11_controller_check.txt
+- LWC orderSummary (@api recordId, @wire, summary card + lightning-datatable)
+    -> force-app\main\default\lwc\orderSummary\
+- Lightning page "Order Record Page": highlights panel, Dynamic Forms (Cancel Reason only when Cancelled, Bulk Handling only for Bulk Order), Order Items list, approval history, LWC in the sidebar; set as the org default
+    -> open ORD-1001 / ORD-1002 / ORD-1004  |  Setup > Lightning App Builder > Order Record Page
+- Limitation: Salesforce rejects the Product column on the Order Items related list; product names appear in the LWC table
+
+
+A12 - DEPLOYMENT & AI LOG
+-------------------------
+- SFDX project with all metadata, plus a git repo with 10 commits
+    -> force-app\main\default  |  git log --oneline
+- Deployment manifest (excludes the Account object definition, includes the Customer_Code__c field)
+    -> manifest\package.xml
+- Test deployment to the second org "PlayArena": passed, 10/10 tests, nothing changed there
+    -> evidence\A12_validation_PlayArena.txt
+- Real deployment: PENDING (your approval)
+    -> sf project deploy start -o PlayArena -x manifest/package.xml -l RunSpecifiedTests -t OrderTriggerTest -t OrderSummaryControllerTest
+- Change Sets / CLI / Copado comparison and the AI-assisted development log (5 entries + 1 Agentforce row pending)
+    -> docs\Part_A_Written_Items.md (sections A12)
+
+
+SUPPORTING ITEMS ADDED
+----------------------
+- QuickDeal Lightning app and Products tab              -> App Launcher > QuickDeal
+- Admin profile field permissions (source-tracked)      -> force-app\main\default\profiles\Admin.profile-meta.xml
+- Lightning page generator script                       -> scripts\generate_order_flexipage.js
+
+
+STILL TO DO (YOU)
+-----------------
+1. Screenshots for A3-A12 (log in as Meera, Karthik and Ravi for A4)
+2. Test the Cancel Order flow in the UI: blank reason first, then a real reason close to the demo
+3. Agentforce for Admins: one prompt, then fill in the AI log row
+4. Live demo run near the end: ORD-1001 Draft > Submitted > Karthik approves; ship ORD-1002
+   (capture the A9/A10 evidence BEFORE this, because it changes the totals)
+5. Push the git repo to GitHub; approve the PlayArena deployment
