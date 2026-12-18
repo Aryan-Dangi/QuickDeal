@@ -1,0 +1,56 @@
+### scripts/soql/A9_1_high_value_orders.soql
+SELECT Name, Net_Amount__c FROM Order__c WHERE Net_Amount__c >= 100000 ORDER BY Name
+┌──────────┬───────────────┐
+│ NAME     │ NET_AMOUNT__C │
+├──────────┼───────────────┤
+│ ORD-1001 │ 127300        │
+│ ORD-1003 │ 114750        │
+└──────────┴───────────────┘
+
+Total number of records retrieved: 2.
+### scripts/soql/A9_2_parent_to_child.soql
+SELECT Name, (SELECT Name FROM Orders__r ORDER BY Name) FROM Account WHERE Customer_Code__c != null ORDER BY Name
+┌───────────────────┬────────────────┐
+│ NAME              │ ORDERS__R.NAME │
+├───────────────────┼────────────────┤
+│ Apex Solutions    │ ORD-1001       │
+│                   │ ORD-1004       │
+│ BrightEdge Retail │ ORD-1002       │
+│                   │ ORD-1006       │
+│ Nova Healthcare   │ ORD-1003       │
+│ Orion Education   │ ORD-1005       │
+└───────────────────┴────────────────┘
+
+Total number of records retrieved: 4.
+### scripts/soql/A9_3_child_to_parent.soql
+SELECT Product__r.Name, Quantity__c, Order__r.Account__r.Name FROM Order_Item__c WHERE Order__r.Name = 'ORD-1005' ORDER BY Product__r.Name
+┌─────────────────┬─────────────┬──────────────────────────┐
+│ PRODUCT__R.NAME │ QUANTITY__C │ ORDER__R.ACCOUNT__R.NAME │
+├─────────────────┼─────────────┼──────────────────────────┤
+│ Laptop Pro 14   │ 1           │ Orion Education          │
+│ USB-C Dock      │ 2           │ Orion Education          │
+└─────────────────┴─────────────┴──────────────────────────┘
+
+Total number of records retrieved: 2.
+### scripts/soql/A9_4_aggregate_by_status.soql
+SELECT Status__c, COUNT(Id) orderCount, SUM(Total_Amount__c) totalAmount FROM Order__c GROUP BY Status__c ORDER BY Status__c DESC
+┌───────────┬────────────┬─────────────┐
+│ STATUS__C │ ORDERCOUNT │ TOTALAMOUNT │
+├───────────┼────────────┼─────────────┤
+│ Cancelled │ 1          │ 50000       │
+│ Shipped   │ 3          │ 311500      │
+│ Submitted │ 2          │ 123000      │
+└───────────┴────────────┴─────────────┘
+
+Total number of records retrieved: 3.
+### scripts/soql/A9_5_sosl_nova.sosl
+FIND {Nova} IN NAME FIELDS RETURNING Account(Name, Industry)
+Querying Data... done
+Account
+┌─────────────────┬────────────┐
+│ Name            │ Industry   │
+├─────────────────┼────────────┤
+│ Nova Healthcare │ Healthcare │
+└─────────────────┴────────────┘
+
+
