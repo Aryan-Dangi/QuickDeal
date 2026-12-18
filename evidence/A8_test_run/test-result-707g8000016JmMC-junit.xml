@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+    <testsuite name="force.apex" timestamp="2026-12-18T06:41:48.000Z" hostname="<org-host>" tests="9" failures="0"  errors="0"  time="3.94">
+        <properties>
+            <property name="outcome" value="Successful"/>
+            <property name="testsRan" value="9"/>
+            <property name="passing" value="9"/>
+            <property name="failing" value="0"/>
+            <property name="skipped" value="0"/>
+            <property name="passRate" value="100%"/>
+            <property name="failRate" value="0%"/>
+            <property name="testStartTime" value="Fri Dec 18 2026 12:11:48 PM"/>
+            <property name="testSetupTimeInMs" value="1168"/>
+            <property name="testExecutionTime" value="3.94 s"/>
+            <property name="testTotalTime" value="5.11 s"/>
+            <property name="commandTime" value="0.33 s"/>
+            <property name="hostname" value="<org-host>"/>
+            <property name="orgId" value="00Dg800000WfosrEAB"/>
+            <property name="username" value="<org-username>"/>
+            <property name="testRunId" value="707g8000016JmMC"/>
+            <property name="userId" value="005g800000GLKQjAAP"/>
+            <property name="coveredLines" value="54"/>
+            <property name="testRunCoverage" value="98%"/>
+            <property name="orgWideCoverage" value="98%"/>
+        </properties>
+        <testcase name="alreadyShipped_noDoubleDeduction" classname="OrderTriggerTest" time="0.17">
+        </testcase>
+        <testcase name="discountValidation_blocksAbove30" classname="OrderTriggerTest" time="0.05">
+        </testcase>
+        <testcase name="nonShipStatus_noStockChange" classname="OrderTriggerTest" time="0.49">
+        </testcase>
+        <testcase name="shipOrder_insufficientStock_blocked" classname="OrderTriggerTest" time="0.24">
+        </testcase>
+        <testcase name="shipOrder_insufficientStock_isAllOrNothing" classname="OrderTriggerTest" time="0.28">
+        </testcase>
+        <testcase name="shipOrder_reducesStock" classname="OrderTriggerTest" time="0.13">
+        </testcase>
+        <testcase name="shipOrders_bulk200" classname="OrderTriggerTest" time="2.19">
+        </testcase>
+        <testcase name="shipOrders_competeForSameStock_partialSuccess" classname="OrderTriggerTest" time="0.39">
+        </testcase>
+    </testsuite>
+</testsuites>

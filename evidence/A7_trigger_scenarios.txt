@@ -1,0 +1,13 @@
+A7TEST | S1 before: P003 = 120, P002 = 200
+A7TEST | S1 ORD-1002 -> Shipped: SAVED | after: P003 = 110, P002 = 190
+A7TEST | S2 before: P003 = 120, P001 = 40
+22:40:37.118 (1001211800)|EXCEPTION_THROWN|[72]|InsufficientStockException: Insufficient stock for Laptop Pro 14. Available: 40, Requested: 50
+Ship failed for order ORD-1007 (a05g800000GlTADAA3): Insufficient stock for Laptop Pro 14. Available: 40, Requested: 50
+A7TEST | S2 ORD-1008 -> Shipped: NOT SAVED: Insufficient stock for Laptop Pro 14. Available: 40, Requested: 50 | after: P003 = 120, P001 = 40 | status now Draft
+A7TEST | S3 before: P001 = 40
+22:40:38.118 (1263842932)|EXCEPTION_THROWN|[72]|InsufficientStockException: Insufficient stock for Laptop Pro 14. Available: 15, Requested: 25
+Ship failed for order ORD-1009 (a05g800000GlTAFAA3): Insufficient stock for Laptop Pro 14. Available: 15, Requested: 25
+A7TEST | S3 ORD-A: SAVED
+A7TEST | S3 ORD-B: Insufficient stock for Laptop Pro 14. Available: 15, Requested: 25
+A7TEST | S3 after: P001 = 15
+A7TEST | S4 ORD-1005 Draft -> Submitted | before: P001 = 40, P005 = 80 | after: P001 = 40, P005 = 80
