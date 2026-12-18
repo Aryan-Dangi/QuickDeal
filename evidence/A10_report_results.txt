@@ -1,0 +1,24 @@
+== High Value Orders (TABULAR)
+  ORD-1001 | Apex Solutions | Shipped | $127,300.00
+  ORD-1003 | Nova Healthcare | Shipped | $114,750.00
+  rows: 2
+== Industry by Status (MATRIX)
+  Education: Submitted 1
+  Healthcare: Shipped 1
+  IT Services: Shipped 1, Cancelled 1
+  Retail: Submitted 1, Shipped 1
+== Net Value by Account (excl Cancelled) (SUMMARY)
+  Apex Solutions: $127,300.00 / 1
+  BrightEdge Retail: $85,500.00 / 2
+  Nova Healthcare: $114,750.00 / 1
+  Orion Education: $76,000.00 / 1
+  Grand total: $403,550.00 / 5
+== Net Value by Status (excl Cancelled) (SUMMARY)
+  Submitted: $119,000.00 / 2
+  Shipped: $284,550.00 / 3
+  Grand total: $403,550.00 / 5
+== Orders by Status (SUMMARY)
+  Submitted: $123,000 / 2
+  Shipped: $311,500 / 3
+  Cancelled: $50,000 / 1
+  Grand total: $484,500 / 6

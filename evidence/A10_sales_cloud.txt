@@ -1,0 +1,7 @@
+A10SC | Standard Price Book activated
+A10SC | Lead converted: Account 001g800001QUfvuAAD, Contact 003g8000011ykoTAAQ, Opportunity 006g800000D5tfVAAR
+A10SC | Account: Zenith Logistics (Industry Logistics)
+A10SC | Contact: Kavya Rao at Zenith Logistics
+A10SC | Opportunity: Zenith Logistics - Laptop Refresh | Stage Prospecting | Amount 650000.00 | Primary Campaign Nov Tech Refresh
+A10SC | Line: Laptop Pro 14 x 10.00 @ 65000.00 = 650000.00
+A10SC | Campaign member after conversion: Kavya Rao | Status Responded | now linked to Contact true
