@@ -1,0 +1,9 @@
+A6TEST | ORD-1002 Draft->Submitted: Task "Follow up on order ORD-1002" | Priority Normal | Due 2026-12-20 (today+3) | Related to ORD-1002 | Owner Meera Nair
+A6TEST | ORD-1002 pending approval: none
+A6TEST | ORD-1001 Draft->Submitted: Task "Review high-value order ORD-1001" | Priority High | Due 2026-12-18 (today+1) | Related to ORD-1001 | Owner Aryan Dangi
+A6TEST | ORD-1001 pending approval: High_Value_Order_Approval
+A6TEST | ORD-1001 approval assigned to: Sales Managers
+A6TEST | ORD-1001 after approval: Status = Approved
+A6TEST | ORD-1003 Draft->Submitted: Task "Review high-value order ORD-1003" | Priority High | Due 2026-12-18 (today+1) | Related to ORD-1003 | Owner Aryan Dangi
+A6TEST | ORD-1003 pending approval: High_Value_Order_Approval
+A6TEST | ORD-1003 after rejection: Status = Draft

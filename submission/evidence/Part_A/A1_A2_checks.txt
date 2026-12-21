@@ -1,0 +1,13 @@
+A1/A2 checks - run 2026-12-21 15:19 against org alias QuickDeal - script scripts/apex/a1_a2_checks.apex (cascade test rolled back)
+A1A2 | Accounts with Customer_Code__c: 4
+A1A2 | Product__c: 6
+A1A2 | Order__c: 6
+A1A2 | Order_Item__c: 11
+A1A2 | Units across all items: 66.0
+A1A2 | Sum of Total_Amount__c (all orders): 484500.0
+A1A2 | Net value of non-cancelled orders: 403550.00 (5 orders)
+A1A2 | High Value orders: ORD-1001, ORD-1003
+A1A2 | ORD-1001 Total_Amount__c = 134000 | Item_Count__c = 2 | related items: Laptop Pro 14 x 2, Wireless Mouse x 5
+A1A2 | Cascade test: items before delete = 2
+A1A2 | Cascade test: items after deleting the order = 0 (deleted with the order)
+A1A2 | Rolled back. Order__c count now: 6, Order_Item__c count now: 11

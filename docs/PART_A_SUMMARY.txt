@@ -3,7 +3,7 @@ QUICKDEAL - PART A (SALESFORCE) - WORK SUMMARY
 Org alias : QuickDeal (Developer Edition)
 Project   : C:\SalesforceProjects\QuickDeal  (SFDX, metadata in force-app\main\default)
 Git       : local repo, branch main, 10 commits  -> check: git log --oneline
-Status    : A1-A11 built and verified; A12 test deployment passed, real deploy pending
+Status    : A1-A11 built and verified; A12 validated, real deploy pending. Full status: submission\FINAL_SUBMISSION_REPORT.md
 UI tip    : open the App Launcher, choose the "QuickDeal" app (Orders, Products, Accounts, Reports, Dashboards)
 
 Format: [what was done]  ->  where to check it
@@ -15,6 +15,8 @@ A1 - DATA MODEL (built earlier by you, only verified here)
     -> Setup > Object Manager > Order > Fields & Relationships  |  Setup > Schema Builder
 - Not changed: Order_Reference__c, Stock_Quantity__c, Discount_Percent__c (Percent type)
     -> same place; formulas were written to suit these names/types
+- Expected checks run: ORD-1001 134,000 / 2 items; cascade delete 2 -> 0 (rolled back)
+    -> evidence\A1_A2_checks.txt  |  scripts\apex\a1_a2_checks.apex
 - Cascade delete and Lookup note (draft)
     -> docs\Part_A_Written_Items.md (section A1)
 
@@ -58,6 +60,8 @@ A4 - SECURITY & ACCESS
 - Access verified per user (UserRecordAccess)
     -> evidence\A4_access_verification.txt, evidence\A4_sharing_rule_check.txt
     -> scripts: scripts\apex\a4_create_users.apex, a4_owner_and_manual_share.apex, a4_verify_access.apex
+- Behavioural tests as the real users (runAs + USER_MODE): QuickDealSecurityTest 5/5 (QuickDeal org only, not in manifest)
+    -> classes\QuickDealSecurityTest.cls  |  evidence\A8_A4_test_run_2026-12-21\
 
 
 A5 - PAGE LAYOUTS & RECORD TYPES
@@ -145,6 +149,8 @@ A12 - DEPLOYMENT & AI LOG
 - Deployment manifest (excludes the Account object definition, includes the Customer_Code__c field)
     -> manifest\package.xml
 - Test deployment to the second org "PlayArena": passed, 10/10 tests, nothing changed there
+- Re-validation (check-only) against QuickDeal on 2026-12-21: 83/83 components, 10/10 tests
+    -> evidence\A12_validation_QuickDeal_recheck.txt
     -> evidence\A12_validation_PlayArena.txt
 - Real deployment: PENDING (your approval)
     -> sf project deploy start -o PlayArena -x manifest/package.xml -l RunSpecifiedTests -t OrderTriggerTest -t OrderSummaryControllerTest

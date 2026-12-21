@@ -1,0 +1,53 @@
+=== Test Results
+TEST NAME                                                       OUTCOME  MESSAGE  RUNTIME (MS)
+──────────────────────────────────────────────────────────────  ───────  ───────  ────────────
+OrderTriggerTest.alreadyShipped_noDoubleDeduction               Pass              177         
+OrderTriggerTest.discountValidation_blocksAbove30               Pass              49          
+OrderTriggerTest.nonShipStatus_noStockChange                    Pass              716         
+OrderTriggerTest.shipOrder_insufficientStock_blocked            Pass              208         
+OrderTriggerTest.shipOrder_insufficientStock_isAllOrNothing     Pass              254         
+OrderTriggerTest.shipOrder_reducesStock                         Pass              102         
+OrderTriggerTest.shipOrders_bulk200                             Pass              3519        
+OrderTriggerTest.shipOrders_competeForSameStock_partialSuccess  Pass              349         
+OrderSummaryControllerTest.getSummary_returnsTotalsAndItems     Pass              133         
+OrderSummaryControllerTest.getSummary_unknownOrder_throws       Pass              1817        
+QuickDealSecurityTest.karthik_canSetDiscount12OnMeerasOrder     Pass              328         
+QuickDealSecurityTest.meera_canEditOwnOrderOtherFields          Pass              217         
+QuickDealSecurityTest.meera_cannotDeleteOwnOrder                Pass              84          
+QuickDealSecurityTest.meera_cannotEditDiscount                  Pass              95          
+QuickDealSecurityTest.ravi_manualShare_readOnly_noOtherAccess   Pass              228         
+
+
+=== Apex Code Coverage by Class
+CLASSES                     PERCENT  UNCOVERED LINES
+──────────────────────────  ───────  ───────────────
+OrderTriggerHandler         98%      60             
+InsufficientStockException  100%                    
+OrderTrigger                100%                    
+OrderSummaryController      100%                    
+
+
+=== Test Setup Time by Test Class for Run 707g8000017CzZl
+TEST SETUP METHOD NAME            SETUP TIME
+────────────────────────────────  ──────────
+OrderTriggerTest.setup            1211      
+OrderSummaryControllerTest.setup  1250      
+QuickDealSecurityTest.setup       344       
+
+
+=== Test Summary
+NAME                 VALUE                                     
+───────────────────  ──────────────────────────────────────────
+Outcome              Passed                                    
+Tests Ran            18                                        
+Pass Rate            100%                                      
+Fail Rate            0%                                        
+Skip Rate            0%                                        
+Test Run Id          707g8000017CzZl                           
+Test Setup Time      2805 ms                                   
+Test Execution Time  8276 ms                                   
+Test Total Time      11081 ms                                  
+Org Id               00Dg800000WfosrEAB                        
+Username             <user>
+Org Wide Coverage    98%                                       
+

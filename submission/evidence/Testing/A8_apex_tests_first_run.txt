@@ -1,0 +1,42 @@
+=== Test Results
+TEST NAME                                                       OUTCOME  MESSAGE  RUNTIME (MS)
+──────────────────────────────────────────────────────────────  ───────  ───────  ────────────
+OrderTriggerTest.alreadyShipped_noDoubleDeduction               Pass              175         
+OrderTriggerTest.discountValidation_blocksAbove30               Pass              53          
+OrderTriggerTest.nonShipStatus_noStockChange                    Pass              488         
+OrderTriggerTest.shipOrder_insufficientStock_blocked            Pass              243         
+OrderTriggerTest.shipOrder_insufficientStock_isAllOrNothing     Pass              278         
+OrderTriggerTest.shipOrder_reducesStock                         Pass              126         
+OrderTriggerTest.shipOrders_bulk200                             Pass              2185        
+OrderTriggerTest.shipOrders_competeForSameStock_partialSuccess  Pass              389         
+
+
+=== Apex Code Coverage by Class
+CLASSES                     PERCENT  UNCOVERED LINES
+──────────────────────────  ───────  ───────────────
+OrderTriggerHandler         98%      60             
+InsufficientStockException  100%                    
+OrderTrigger                100%                    
+
+
+=== Test Setup Time by Test Class for Run 707g8000016JmMC
+TEST SETUP METHOD NAME  SETUP TIME
+──────────────────────  ──────────
+OrderTriggerTest.setup  1168      
+
+
+=== Test Summary
+NAME                 VALUE                                     
+───────────────────  ──────────────────────────────────────────
+Outcome              Passed                                    
+Tests Ran            9                                         
+Pass Rate            100%                                      
+Fail Rate            0%                                        
+Skip Rate            0%                                        
+Test Run Id          707g8000016JmMC                           
+Test Setup Time      1168 ms                                   
+Test Execution Time  3937 ms                                   
+Test Total Time      5105 ms                                   
+Org Id               00Dg800000WfosrEAB                        
+Username             <org-username>
+Org Wide Coverage    98%                                       

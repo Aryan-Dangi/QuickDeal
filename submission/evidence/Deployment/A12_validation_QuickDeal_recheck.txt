@@ -1,0 +1,18 @@
+Check-only validation of manifest/package.xml against org alias QuickDeal, 2026-12-21 15:22. Nothing deployed.
+│ numberComponentsDeployed │ 83                       │
+│ numberComponentsTotal    │ 83                       │
+│ numberTestsCompleted     │ 10                       │
+│ numberTestsTotal         │ 10                       │
+│ runTestsEnabled          │ true                     │
+│ test-level       │ RunSpecifiedTests                                         │
+│ Unchanged │ Order_Item__c.Line_Total__c                      │ CustomField              │ force-app\main\default\objects\Order_Item__c\fields\Line_Total__c.field-meta.xml                                │
+│ Unchanged │ Order__c.Status__c                               │ CustomField              │ force-app\main\default\objects\Order__c\fields\Status__c.field-meta.xml                                         │
+│ Unchanged │ Order__c.Total_Amount__c                         │ CustomField              │ force-app\main\default\objects\Order__c\fields\Total_Amount__c.field-meta.xml                                   │
+│ Unchanged │ QuickDeal_Reports/Industry_by_Status             │ Report                   │ force-app\main\default\reports\QuickDeal_Reports\Industry_by_Status.report-meta.xml                             │
+│ Changed   │ QuickDeal_Reports/Net_Value_by_Status            │ Report                   │ force-app\main\default\reports\QuickDeal_Reports\Net_Value_by_Status.report-meta.xml                            │
+│ Unchanged │ QuickDeal_Reports/Orders_by_Status               │ Report                   │ force-app\main\default\reports\QuickDeal_Reports\Orders_by_Status.report-meta.xml                               │
+│ Unchanged │ Order__c.Set_Status_Approved                     │ WorkflowFieldUpdate      │ force-app\main\default\workflows\Order__c.workflow-meta.xml                                                     │
+│ Unchanged │ Order__c.Set_Status_Draft                        │ WorkflowFieldUpdate      │ force-app\main\default\workflows\Order__c.workflow-meta.xml                                                     │
+Passing: 10
+Failing: 0
+Total: 10

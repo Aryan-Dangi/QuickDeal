@@ -1,0 +1,8 @@
+A11 | ORD-1001 | High Value | Items: 2 | Gross 134000.00 | Discount 5.00% | Net 127300.00 | Status Shipped
+A11 |    Laptop Pro 14, 2, 65000.00, 130000.00
+A11 |    Wireless Mouse, 5, 800.00, 4000.00
+A11 | ORD-1002 | Standard | Items: 2 | Gross 43000.00 | Discount 0.00% | Net 43000.00 | Status Submitted
+A11 |    Wireless Mouse, 10, 800.00, 8000.00
+A11 |    Mechanical Keyboard, 10, 3500.00, 35000.00
+A11 | ORD-1004 | Standard | Items: 1 | Gross 50000.00 | Discount 0.00% | Net 50000.00 | Status Cancelled
+A11 |    HD Webcam, 20, 2500.00, 50000.00

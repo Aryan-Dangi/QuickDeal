@@ -1,0 +1,15 @@
+PASS OrderSummaryControllerTest.getSummary_returnsTotalsAndItems
+PASS OrderSummaryControllerTest.getSummary_unknownOrder_throws
+PASS OrderTriggerTest.alreadyShipped_noDoubleDeduction
+PASS OrderTriggerTest.discountValidation_blocksAbove30
+PASS OrderTriggerTest.nonShipStatus_noStockChange
+PASS OrderTriggerTest.shipOrder_insufficientStock_blocked
+PASS OrderTriggerTest.shipOrder_insufficientStock_isAllOrNothing
+PASS OrderTriggerTest.shipOrder_reducesStock
+PASS OrderTriggerTest.shipOrders_bulk200
+PASS OrderTriggerTest.shipOrders_competeForSameStock_partialSuccess
+COVERAGE InsufficientStockException 100%
+COVERAGE OrderSummaryController 100%
+COVERAGE OrderTrigger 100%
+COVERAGE OrderTriggerHandler 98%
+STATUS Succeeded id 0Afg700000OXxtACAT tests 10 failures 0 

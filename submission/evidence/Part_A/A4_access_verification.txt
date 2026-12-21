@@ -1,0 +1,12 @@
+A4VERIFY | Current data | Meera sees: ORD-1002(RE)
+A4VERIFY | Current data | Karthik sees: ORD-1002(RE)
+A4VERIFY | Current data | Ravi sees: ORD-1005(R)
+A4VERIFY | Object perms | Meera Order__c C=true R=true E=true D=false
+A4VERIFY | FLS | Meera Discount_Percent__c Read=true Edit=false
+A4VERIFY | Object perms | Karthik Order__c C=true R=true E=true D=false
+A4VERIFY | FLS | Karthik Discount_Percent__c Read=true Edit=true
+A4VERIFY | Object perms | Ravi Order__c C=false R=true E=false D=false
+A4VERIFY | FLS | Ravi Discount_Percent__c Read=true Edit=false
+A4VERIFY | ORD-1003 temporarily Approved | Meera sees: ORD-1002(RE)
+A4VERIFY | ORD-1003 temporarily Approved | Karthik sees: ORD-1002(RE)
+A4VERIFY | ORD-1003 temporarily Approved | Ravi sees: ORD-1005(R)
