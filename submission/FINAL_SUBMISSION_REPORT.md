@@ -42,9 +42,9 @@ Estimate: Part A is about 95% evidenced and Part B about 90%. The tasks are list
 | B2 Normalisation, constraints | 6 | Yes | Yes: 5 constraint messages | docs/05; Part_B/B2_B4_B6_B8_demo_output.txt | — |
 | B3 SQL, view, index | 10 | Yes | Yes: Q1-Q8 match; index plan shown | docs/06; Part_B/B3_query_results.txt | — |
 | B4 OOP | 8 | Yes | Yes: all 8 samples | docs/07; demo output | — |
-| B5 Menu, logic | 6 | Yes | S1-S11 pass in the integration test; **live CLI: blocked** | tests/test_quickdeal.py | Live S1-S11 run |
+| B5 Menu, logic | 6 | Yes | S1-S11 pass in the integration test; **live CLI: blocked** (`--init` cannot read `.sql`, also in `.venv`) | tests/test_quickdeal.py; quickdeal-orders `docs/evidence/screenshots/B5_Init_PermissionError.png`; runbook `docs/13_s1_s11_runbook.md` | Live S1-S11 run + B5_S* screenshots |
 | B6 Transactions, logging | 6 | Yes | Yes: samples 1-5, INFO/WARN/ERROR | docs/08; Part_B/demo_app.log | Real `samples/app.log` |
-| B7 Testing, debugging | 5 | Yes | Yes: 29/29 | docs/09, docs/10; Testing/B7_*.txt | — |
+| B7 Testing, debugging | 5 | Yes | Yes: 29/29 (also in `.venv`) | docs/09, docs/10; Testing/B7_*.txt; quickdeal-orders `docs/evidence/screenshots/` (B2-B8, 9 terminal shots) | — |
 | B8 Security | 3 | Yes | Yes: injection, salted hashes, RBAC | docs/11; demo output | — |
 | B9 Git, JSON, REST | 2 | Yes | Local git yes (branch merged); report.json values asserted in test | docs/12; `git log` | GitHub push; real `samples/report.json` |
 
