@@ -20,5 +20,17 @@
 8. Created `submission/` with the tracking files and an evidence tree. Masked the org username in the evidence (D9).
 9. Wrote `FINAL_SUBMISSION_REPORT.md`.
 
+10. **A6 Cancel Order flow tested in the UI** on ORD-1005:
+    - A blank reason is rejected.
+    - The reason "Customer postponed purchase" gives "Order ORD-1005 has been cancelled.".
+    - Restoring ORD-1005 to Submitted fired the follow-up-task flow (task due today + 3). That task was deleted, and ORD-1005 was confirmed back to Submitted.
+    - Evidence: `evidence/A6_cancel_flow_ui_run.txt`.
+11. **A3/A5 checked in the UI:**
+    - Discount 35 on ORD-1002 is blocked, and the record is unchanged.
+    - The New Bulk Order form shows 4 statuses and the Bulk Handling section; Standard shows 5 statuses.
+12. **39 screenshots captured** into `submission/evidence/Screenshots/` (README lists what is covered and what is not).
+13. **A12:** confirmed that Developer Edition cannot create sandboxes (D11).
+14. **Part B:** the blocker affects all `.sql` files (D13). `PART_B_SUMMARY.md` §5 updated.
+
 ## Open
 See "Outstanding manual tasks" in `FINAL_SUBMISSION_REPORT.md`.

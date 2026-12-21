@@ -10,6 +10,10 @@
 | A1/A2 checks | `sf apex run -f scripts/apex/a1_a2_checks.apex` | Accounts 4, Product 6, Order 6, Item 11, units 66, gross 484,500, net 403,550 (5 orders), High Value ORD-1001/1003; ORD-1001 = 134,000 / 2 items; cascade delete: 2 → 0 items; rolled back, counts still 6/11 | `submission/evidence/Part_A/A1_A2_checks.txt` |
 | Drift / deployability check | `sf project deploy validate -o QuickDeal -x manifest/package.xml -l RunSpecifiedTests` (check-only) | Succeeded: 83/83 components, 10/10 tests, job 0Afg800000R09QLCAZ (**not deployed**) | `submission/evidence/Deployment/A12_validation_QuickDeal_recheck.txt` |
 | Org data query | SOQL on Order__c / Product__c | Matches Section 2 exactly; stock untouched | (shown in audit) |
+| A6 Cancel Order flow (UI, Playwright/Edge) | Cancel Order button on ORD-1005 | Blank reason rejected; with a reason, the status is Cancelled and the confirmation text is shown. Restored to Submitted with 0 tasks | `submission/evidence/Part_A/A6_cancel_flow_ui_run.txt`, screenshots A6_* |
+| A3 discount VR (UI) | Edit ORD-1002, Discount 35, Save | Blocked: "Discount must be between 0 and 30 percent."; record unchanged | A3_Discount_Validation_Error.png |
+| A5 New Order forms (UI) | New Bulk / Standard Order | Bulk: 4 statuses + Bulk Handling section; Standard: 5 statuses | A5_New_* screenshots |
+| A9 queries (Developer Console) | Query Editor, 4 SOQL + 1 SOSL | Same results as `A9_query_results.txt` | A9_DevConsole_* screenshots |
 | Part B unit tests | `py -m unittest -v` | **29/29 OK**, 1.37 s | `submission/evidence/Testing/B7_unittest_2026-12-21.txt` |
 | Part B init | `py main.py --db <scratch>\probe.db --init` | **FAILED**: `[Errno 13] Permission denied: ...\schema.sql` (environment, D4) | — |
 
@@ -34,5 +38,5 @@
 - B2, B3, B4, B6 and B8 outputs: `submission/evidence/Part_B/`
 
 ## Not tested (and why)
-- A6 Cancel Order screen flow: it can only be run in the UI (manual task).
+- A12 real deployment: there is no second org yet (D11).
 - Part B live S1 to S11 CLI run: blocked by the environment. The same steps pass in the integration test `ScenarioS1toS11Test`.

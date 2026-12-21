@@ -1,0 +1,11 @@
+A6 Cancel Order screen flow - real UI run on ORD-1005 (2026-12-21, org alias QuickDeal, headless Edge driven by Playwright)
+Before: ORD-1005 Status=Submitted, Cancel_Reason__c=null, 0 tasks
+1. Clicked "Cancel Order" on the record page, left the reason blank, pressed the flow button:
+   flow stayed on the screen with "Please enter some valid input. Input is not optional."   -> Screenshots/A6_Cancel_Order_Blank_Reason.png
+2. Entered "Customer postponed purchase" and continued:
+   screen text "Order ORD-1005 has been cancelled."                                       -> Screenshots/A6_Cancel_Order_Confirmation.png
+3. SOQL after the flow: ORD-1005 Status=Cancelled, Cancel_Reason__c=Customer postponed purchase -> Screenshots/A6_ORD-1005_Cancelled_Record.png
+Restore (to keep Section 2 control totals for the demo): sf data update record Status__c=Submitted, Cancel_Reason__c=''
+   The restore changed Status to Submitted, so the record-triggered flow "Order - Submitted Follow-up" fired on live data:
+   Task 00Tg8000009Rs3xEAC "Follow up on order ORD-1005", Priority Normal, ActivityDate 2026-12-24 (today + 3) - matches the A6 Standard branch.
+   That task was created only by this restore and was deleted afterwards. ORD-1005 is back to Submitted, reason null.

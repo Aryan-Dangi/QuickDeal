@@ -1,33 +1,53 @@
-# Screenshot shot list (take these yourself; save as PNG in this folder)
+# Screenshots: captured evidence and gaps
 
-Naming: `A<n>_<short_name>.png`. Capture before the live demo changes data (A9/A10 first).
+Captured on 2026-12-21 from org alias `QuickDeal`, in a headless Microsoft Edge driven by Playwright.
+- Every image is a real render of the live org. Nothing was edited afterwards.
+- Usernames and email addresses on the Users page were masked in the page before capture. No data was changed.
+- The session URL came from `sf org open --url-only` at run time and was never saved.
 
-| File | Where | What must be visible |
+## Captured (39)
+
+| Item | File | What it shows |
 |---|---|---|
-| A1_schema_builder.png | Setup > Schema Builder (Account, Product__c, Order__c, Order_Item__c) | All 4 objects and their relationship lines |
-| A1_ord1001_rollups.png | ORD-1001 record | Total Amount 134,000, Item Count 2, related list with 2 items |
-| A2_record_counts.png | Orders list view "All" + Products tab | 6 orders, 6 products |
-| A3_formulas.png | ORD-1001 Amounts section | Net 127,300, High Value, IT Services, Days Open |
-| A3_vr_discount.png | Edit an order, Discount 35, Save | Error "Discount must be between 0 and 30 percent." (Cancel after) |
-| A3_vr_cancel.png | Status Cancelled, reason blank, Save | Cancellation reason error (Cancel after) |
-| A3_vr_quantity.png | Order item Quantity 0, Save | "Quantity must be greater than zero." (Cancel after) |
-| A4_roles_users.png | Setup > Roles; Setup > Users | Hierarchy and 3 users on QuickDeal Minimum Access |
-| A4_meera_discount_readonly.png | Login as Meera, open ORD-1002, Edit | Discount % read-only, no Delete button |
-| A4_karthik_discount12.png | Login as Karthik, ORD-1002 Discount 12 | Saves (then set back to 0 as admin) |
-| A4_ravi_list.png | Login as Ravi, Orders list | Only Approved + ORD-1005; no Edit |
-| A4_psg_muting.png | Permission Set Groups > Sales_Team > Muting | Delete on Order muted |
-| A4_sharing.png | Sharing Settings | Order OWD Private + Warehouse Team rule |
-| A5_bulk_new.png / A5_standard_new.png | New Order with each record type | 4 vs 5 statuses; Bulk Handling section only on Bulk |
-| A5_compact.png | Highlights panel | 5 compact fields |
-| A6_flows.png | Setup > Flows | 3 QuickDeal flows active |
-| A6_approval.png | Setup > Approval Processes > Order | Entry criteria and steps |
-| A6_cancel_blank.png / A6_cancel_done.png | Cancel Order button on ORD-1005 | Required-reason error / confirmation text |
-| A7_ship_error.png | Ship an order beyond stock (demo) | Insufficient stock message |
-| A8_test_coverage.png | Setup > Apex Test Execution or VS Code | All pass, coverage % |
-| A9_soql_1..4.png, A9_sosl.png | Developer Console Query Editor / Execute Anonymous | Results matching the PDF |
-| A10_reports.png, A10_dashboard.png | QuickDeal Reports / Dashboards | 3 report outputs; dashboard 403,550 |
-| A10_sales_cloud.png | Opportunity Zenith Logistics - Laptop Refresh | Amount 650,000, Prospecting |
-| A11_ord1001.png, A11_ord1002.png, A11_ord1004.png | Order Record Page | LWC card/table; Cancel Reason hidden/visible |
-| A12_deploy_output.png | VS Code terminal | Real deployment output |
-| B_cli_S1_S11.png | Terminal running `main.py` | Login, report, ship rollback, export |
-| B_unittest.png | Terminal | `Ran 29 tests ... OK` |
+| A1 | A1_Schema_Builder.png | Account, Product, Order and Order Item with their relationships |
+| A1 | A1_Order_Fields.png / A1_Product_Fields.png / A1_Order_Item_Fields.png | Fields & Relationships for each object. Order Item has two master-detail fields (Order, Product) |
+| A1/A3/A11 | A1_A3_A11_ORD-1001_Record_Page.png | ORD-1001: Total 134,000, Item Count 2, Net 127,300, High Value, IT Services, Days Open, Order Summary LWC, 2 items |
+| A3 | A3_Order_Validation_Rules.png / A3_Order_Item_Validation_Rules.png | Discount_Range, Cancellation_Reason_Required, Quantity_Greater_Than_Zero (all active) |
+| A3 | A3_Discount_Validation_Error.png | Editing ORD-1002 to 35% is blocked: "Discount must be between 0 and 30 percent." (cancelled; record unchanged) |
+| A4 | A4_Role_Hierarchy.png | Sales Manager > Sales Rep; Warehouse |
+| A4 | A4_Users.png | Meera Nair, Karthik Kumar, Ravi Shankar (usernames masked) |
+| A4 | A4_PermSet_Order_Entry_Order.png | Order Entry: Discount Percent read-only. Delete on Order is muted in the Sales Team group (Sales_Team_Muting) |
+| A4 | A4_PermSet_Order_Approver_Order.png | Order Approver: Read/Edit; Discount Percent editable |
+| A4 | A4_PermSet_Warehouse_Access_Order.png | Warehouse Access: Read only |
+| A4 | A4_Permission_Set_Groups.png | Sales Team and Sales Manager Access groups |
+| A4 | A4_Sharing_Settings_Order.png | Order OWD Private; rule Status = Approved → Warehouse Team, Read Only |
+| A5 | A5_Record_Types.png / A5_Page_Layouts.png / A5_Compact_Layouts.png | Bulk and Standard record types, 2 layouts, Order_Compact as primary |
+| A5 | A5_New_Bulk_Order_Layout.png / A5_New_Bulk_Order_Status_Values.png | New Bulk Order: Bulk Handling section; 4 statuses (no Cancelled) |
+| A5 | A5_New_Standard_Order_Layout.png / A5_New_Standard_Order_Status_Values.png | New Standard Order: 5 statuses including Cancelled |
+| A6 | A6_Flows.png / A6_Approval_Process.png | QuickDeal flows active; Order approval process |
+| A6 | A6_Cancel_Order_Blank_Reason.png | Screen flow rejects a blank reason |
+| A6 | A6_Cancel_Order_Confirmation.png / A6_ORD-1005_Cancelled_Record.png | "Order ORD-1005 has been cancelled." and the record afterwards. ORD-1005 was restored to Submitted (see `evidence/A6_cancel_flow_ui_run.txt`) |
+| A9 | A9_DevConsole_1..5_*.png | Developer Console Query Editor results for the 4 SOQL queries and the SOSL query |
+| A10 | A10_High_Value_Orders_Report.png / A10_Orders_by_Status_Report.png / A10_Industry_by_Status_Report.png | 3 reports (2 High Value orders; 6 orders, $484,500; industry by status matrix) |
+| A10 | A10_Sales_Overview_Dashboard.png | Net 403,550; bar chart; 2 High Value orders |
+| A10 | A10_Sales_Cloud_Opportunity.png | Zenith Logistics opportunity: $650,000, Prospecting, Laptop Pro 14 x 10 |
+| A11 | A11_ORD-1002_Record_Page.png / A11_ORD-1004_Record_Page.png | Dynamic Forms: Cancel Reason hidden on ORD-1002 and shown on cancelled ORD-1004; LWC card and table |
+
+## Known limitations
+
+- **A9_DevConsole_3:** the Developer Console shows the two-level lookup `Order__r.Account__r.Name` as "[object Object]". Product and quantity are visible. Full results, including account names, are in `evidence/A9_query_results.txt`.
+- **A9 SOSL:** run in the Query Editor (Search Results), not Execute Anonymous.
+- **A1_A3_A11_ORD-1001:** the Approval History list was still loading at the bottom of the page.
+
+## Not captured, and why
+
+| Item | Reason | Evidence instead |
+|---|---|---|
+| A2 Data Import Wizard / Data Loader screens and CSV files | Done by the user earlier; the files were not found on this machine | `evidence/A1_A2_checks.txt` (live counts and totals) |
+| A4 login-as views (Meera, Karthik, Ravi) | Not done: login-as changes the session and needs manual UI | `QuickDealSecurityTest` (5/5 as real users), `evidence/A4_sharing_rule_check.txt` |
+| A6 live approval submission | Would change the status of assessment records | Approval process metadata + screenshot |
+| A7 insufficient-stock error in UI | Would need a ship attempt against live records | OrderTriggerTest, `evidence/A8_A4_test_run_2026-12-21/` |
+| A8 coverage | Text output is complete | `evidence/A8_A4_test_run_2026-12-21/test-result.txt` |
+| A12 deployment to a second org | No second org yet (Developer Edition cannot create sandboxes) | Check-only validation in `evidence/A12_validation_QuickDeal_recheck.txt` |
+| Agentforce for Admins | Not used yet; manual task for the user | — |
+| Part B CLI (S1–S11) | `python` cannot read `.sql` files on this machine (endpoint rule) | `quickdeal-orders/docs/evidence/` unit-test output (29/29) |
