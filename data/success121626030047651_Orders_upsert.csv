@@ -1,0 +1,7 @@
+ID,Order_Ref__c,Account__r:Customer_Code__c,Order_Date__c,Status__c,Discount_Percent__c,Cancel_Reason__c,STATUS
+a05g800000GbnJtAAJ,ORD-1001,C001,11/3/2026,Shipped,5,,Item Created
+a05g800000GbnJuAAJ,ORD-1002,C002,11/5/2026,Submitted,0,,Item Created
+a05g800000GbnJvAAJ,ORD-1003,C003,11/10/2026,Shipped,10,,Item Created
+a05g800000GbnJwAAJ,ORD-1004,C001,11/12/2026,Cancelled,0,Customer postponed purchase,Item Created
+a05g800000GbnJxAAJ,ORD-1005,C004,11/15/2026,Submitted,5,,Item Created
+a05g800000GbnJyAAJ,ORD-1006,C002,11/18/2026,Shipped,15,,Item Created

@@ -6,11 +6,11 @@
 
 ## Readiness verdict
 
-**Complete except the A2 files.** All code and configuration is built and verified by real runs.
-- 49 genuine Part A screenshots and 19 Part B screenshots.
+**Complete.** All code and configuration is built and verified by real runs.
+- 63 genuine Part A screenshots and 19 Part B screenshots.
 - A12 real deploy to a second org done (QuickDealTarget, 83/83, 10/10).
 - Part B live S1–S11 run done.
-- Still needs the trainee: the A2 CSV and result files.
+- A2 CSVs, success files and the trainee's own import screenshots added (`data/`).
 
 ---
 
@@ -19,13 +19,13 @@
 | Req | Marks | Implemented | Verified by real run | Evidence | Remaining |
 |---|---|---|---|---|---|
 | A1 Data model | 5 | Yes (trainee) | Yes: ORD-1001 134,000 / 2 items; cascade delete 2→0 (rolled back) | Part_A/A1_A2_checks.txt; `docs/Part_A_Written_Items.md` §A1; A1_* screenshots | — |
-| A2 Data load | 3 | Yes (trainee) | Yes: 4/6/6/11, 66 units, 484,500 / 403,550 | Part_A/A1_A2_checks.txt | Add the 4 CSVs + success/error files to the repo |
+| A2 Data load | 3 | Yes (trainee) | Yes: 4/6/6/11, 66 units, 484,500 / 403,550 | Part_A/A1_A2_checks.txt; `data/` (4 CSVs + 2 Data Loader success files); A2_* screenshots (8) | — |
 | A3 Formulas, VRs | 5 | Yes | Yes: 6 cases | Part_A/A3_validation_results.txt; A3_* screenshots (UI error shown) | — |
 | A4 Security | 5 | Yes | Yes: permissions/FLS/sharing (live) + 5 behavioural tests | Part_A/A4_*.txt; Testing/A4_A8_A11_apex_tests_2026-12-21.txt | Login-as screenshots (optional; covered by tests); permission set, role, sharing screenshots captured |
 | A5 Layouts, RTs | 2 | Yes | Yes: picklists per record type | Part_A/A5_record_type_picklists.txt; A5_* screenshots (New Bulk/Standard forms) | — |
 | A6 Flows, approval | 6 | Yes | Follow-up tasks + approve/reject: yes. Cancel Order flow: **yes, in the UI** (blank reason rejected; cancelled; restored) | Part_A/A6_flow_approval_results.txt; Part_A/A6_cancel_flow_ui_run.txt; A6_* screenshots | — (Agentforce Formula Assistant used: `docs/A12_AI_Prompt_Log.md` §7) |
-| A7 Trigger | 6 | Yes | Yes: 4 scenarios | Part_A/A7_trigger_scenarios.txt | — |
-| A8 Tests | 5 | Yes | Yes: 15/15 methods (incl. 5 security tests), trigger 100% / handler 98% | Testing/*.txt | — |
+| A7 Trigger | 6 | Yes | Yes: 4 scenarios | Part_A/A7_trigger_scenarios.txt; Part_A/A7_live_trigger_demo_2026-12-22.txt; A7_* screenshots (3) | — |
+| A8 Tests | 5 | Yes | Yes: 15/15 methods (incl. 5 security tests), trigger 100% / handler 98% | Testing/*.txt; A8_* screenshots (3) | — |
 | A9 SOQL/SOSL/GraphQL | 2 | Yes | Yes | Part_A/A9_query_results.txt; written items §A9; A9_DevConsole_* screenshots | — |
 | A10 Reports, dashboard, Sales Cloud | 4 | Yes | Yes | Part_A/A10_*.txt; A10_* screenshots | — |
 | A11 Lightning page + LWC | 3 | Yes | Controller yes (100%); page checked visually (ORD-1001/1002/1004) | Part_A/A11_controller_check.txt; A11_* screenshots | — |
@@ -80,7 +80,7 @@ Tracking: `PROJECT_AUDIT_BEFORE_EXECUTION.md`, `PROJECT_PROGRESS.md`, `PROJECT_D
 
 **2. A6/A12 Agentforce.** Done on 2026-12-22 with the Einstein Formula Assistant (see `docs/A12_AI_Prompt_Log.md`).
 
-**3. A2 files.** Copy your Accounts, Products, Orders and OrderItems CSVs, plus the 4 success files and 4 error files, into `QuickDeal/data/`. Commit them only if they hold synthetic data only.
+**3. A2 files.** Done 2026-12-22: 4 CSVs + 2 Data Loader success files in `data/`, 8 screenshots. All loads had 0 errors, so there are no error files.
 
 **4. Part B live run.** Done on 2026-12-22 in a GitHub Codespace (see quickdeal-orders `docs/evidence/README.md`).
 

@@ -1,0 +1,19 @@
+A7 live trigger demo on the real assessment records (org alias QuickDeal), 2026-12-22
+Script: scripts/A7_trigger_demo_rollback.apex (local helper, not published)
+Command: sf apex run -o QuickDeal -f scripts/A7_trigger_demo_rollback.apex
+Method: everything runs inside Database.setSavepoint() and ends with Database.rollback(), so no record stays changed.
+Screenshot: A7_Trigger_Live_Ship_and_Insufficient_Stock.png
+
+Compiled successfully.
+Executed successfully.
+DEBUG: A7| Start stock: P001=40 P002=200 P003=120 P005=80
+DEBUG: A7| [1] Ship ORD-1002 success=true -> P003 120 -> 110, P002 200 -> 190 (SOQL 2, DML 2 incl. the order update)
+ERROR: Ship failed for order ORD-1005 (a05g800000GbnJxAAJ): Insufficient stock for Laptop Pro 14. Available: 40, Requested: 50
+DEBUG: A7| [2] Ship ORD-1005 (50 x P001) success=false error="Insufficient stock for Laptop Pro 14. Available: 40, Requested: 50"
+DEBUG: A7|     All-or-nothing: P001 40 -> 40, P005 80 -> 80
+DEBUG: A7| [3] ORD-1005 Submitted -> Approved success=true -> P001 40 -> 40, P005 80 -> 80 (no change)
+DEBUG: A7| Rolled back: ORD-1002=Submitted, ORD-1005=Submitted; stock P001=40 P002=200 P003=120 P005=80
+
+The ERROR line is the handler's own System.debug(LoggingLevel.ERROR, ...) next to o.addError().
+Checked afterwards: stock P001 40, P002 200, P003 120, P005 80; ORD-1002 and ORD-1005 Submitted; the ORD-1005 P001 item quantity is 1.
+The 200-order bulk case and two orders competing for the same stock are covered by OrderTriggerTest (shipOrders_bulk200, shipOrders_competeForSameStock_partialSuccess).
