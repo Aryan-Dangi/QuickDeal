@@ -5,7 +5,7 @@ Captured on 2026-12-21 from org alias `QuickDeal`, in a headless Microsoft Edge 
 - Usernames and email addresses on the Users page were masked in the page before capture. No data was changed.
 - The session URL came from `sf org open --url-only` at run time and was never saved.
 
-## Captured (39)
+## Captured (45)
 
 | Item | File | What it shows |
 |---|---|---|
@@ -31,6 +31,9 @@ Captured on 2026-12-21 from org alias `QuickDeal`, in a headless Microsoft Edge 
 | A10 | A10_High_Value_Orders_Report.png / A10_Orders_by_Status_Report.png / A10_Industry_by_Status_Report.png | 3 reports (2 High Value orders; 6 orders, $484,500; industry by status matrix) |
 | A10 | A10_Sales_Overview_Dashboard.png | Net 403,550; bar chart; 2 High Value orders |
 | A10 | A10_Sales_Cloud_Opportunity.png | Zenith Logistics opportunity: $650,000, Prospecting, Laptop Pro 14 x 10 |
+| A6/A12 | A6_A12_Agentforce_Formula_Prompt.png / A6_A12_Agentforce_Formula_Result.png / A6_A12_Agentforce_Check_Syntax.png | Einstein Formula Assistant on Days_Open__c: prompt, drafted formula, Check Syntax (no errors). Not saved |
+| A12 | A12_Validation_Detail.png | Deployment Status: check-only validation 0Afg800000RBTMc, 83/83 components, 10/10 tests |
+| A12 | A12_Git_Commit_History.png / A12_SFDX_Project_Structure.png | `git log` with meaningful commit messages; `force-app/main/default` metadata folders |
 | A11 | A11_ORD-1002_Record_Page.png / A11_ORD-1004_Record_Page.png | Dynamic Forms: Cancel Reason hidden on ORD-1002 and shown on cancelled ORD-1004; LWC card and table |
 
 ## Known limitations
@@ -48,6 +51,4 @@ Captured on 2026-12-21 from org alias `QuickDeal`, in a headless Microsoft Edge 
 | A6 live approval submission | Would change the status of assessment records | Approval process metadata + screenshot |
 | A7 insufficient-stock error in UI | Would need a ship attempt against live records | OrderTriggerTest, `evidence/A8_A4_test_run_2026-12-21/` |
 | A8 coverage | Text output is complete | `evidence/A8_A4_test_run_2026-12-21/test-result.txt` |
-| A12 deployment to a second org | No second org yet (Developer Edition cannot create sandboxes) | Check-only validation in `evidence/A12_validation_QuickDeal_recheck.txt` |
-| Agentforce for Admins | Not used yet; manual task for the user | — |
-| Part B CLI (S1–S11) | `python` cannot read `.sql` files on this machine (endpoint rule) | `quickdeal-orders/docs/evidence/` unit-test output (29/29) |
+| A12 real deployment to a second org | No second org yet (Developer Edition cannot create sandboxes) | Check-only validations: `evidence/A12_validation_QuickDeal_2026-12-22.txt`, A12_Validation_Detail.png |

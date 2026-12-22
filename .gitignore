@@ -41,3 +41,6 @@ $RECYCLE.BIN/
 
 # Local environment variables
 .env
+
+# Local helper scripts (kept on the laptop, not published)
+scripts/

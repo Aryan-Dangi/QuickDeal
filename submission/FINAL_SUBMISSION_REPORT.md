@@ -7,7 +7,6 @@
 ## Readiness verdict
 
 **Not 100% complete.** All buildable code and configuration is implemented and verified by real runs, including the A6 Cancel flow in the UI. 39 genuine screenshots are captured. What remains needs the trainee or IT:
-- the Agentforce prompt
 - a second org for the A12 deploy (no sandbox is possible in Developer Edition)
 - the A2 CSV and result files
 - the GitHub push
@@ -25,13 +24,13 @@ Estimate: Part A is about 95% evidenced and Part B is complete. The tasks are li
 | A3 Formulas, VRs | 5 | Yes | Yes: 6 cases | Part_A/A3_validation_results.txt; A3_* screenshots (UI error shown) | — |
 | A4 Security | 5 | Yes | Yes: permissions/FLS/sharing (live) + 5 behavioural tests | Part_A/A4_*.txt; Testing/A4_A8_A11_apex_tests_2026-12-21.txt | Login-as screenshots (optional; covered by tests); permission set, role, sharing screenshots captured |
 | A5 Layouts, RTs | 2 | Yes | Yes: picklists per record type | Part_A/A5_record_type_picklists.txt; A5_* screenshots (New Bulk/Standard forms) | — |
-| A6 Flows, approval | 6 | Yes | Follow-up tasks + approve/reject: yes. Cancel Order flow: **yes, in the UI** (blank reason rejected; cancelled; restored) | Part_A/A6_flow_approval_results.txt; Part_A/A6_cancel_flow_ui_run.txt; A6_* screenshots | Agentforce prompt |
+| A6 Flows, approval | 6 | Yes | Follow-up tasks + approve/reject: yes. Cancel Order flow: **yes, in the UI** (blank reason rejected; cancelled; restored) | Part_A/A6_flow_approval_results.txt; Part_A/A6_cancel_flow_ui_run.txt; A6_* screenshots | — (Agentforce Formula Assistant used: `docs/A12_AI_Prompt_Log.md` §7) |
 | A7 Trigger | 6 | Yes | Yes: 4 scenarios | Part_A/A7_trigger_scenarios.txt | — |
 | A8 Tests | 5 | Yes | Yes: 15/15 methods (incl. 5 security tests), trigger 100% / handler 98% | Testing/*.txt | — |
 | A9 SOQL/SOSL/GraphQL | 2 | Yes | Yes | Part_A/A9_query_results.txt; written items §A9; A9_DevConsole_* screenshots | — |
 | A10 Reports, dashboard, Sales Cloud | 4 | Yes | Yes | Part_A/A10_*.txt; A10_* screenshots | — |
 | A11 Lightning page + LWC | 3 | Yes | Controller yes (100%); page checked visually (ORD-1001/1002/1004) | Part_A/A11_controller_check.txt; A11_* screenshots | — |
-| A12 Deployment + AI log | 4 | Yes | Check-only: PlayArena 10/10 and QuickDeal 83/83 + 10/10. **Real deploy: not done** | Deployment/*.txt; written items §A12 | Second org (D11) + real deploy; Agentforce row; GitHub push |
+| A12 Deployment + AI log | 4 | Yes | Check-only: PlayArena 10/10; QuickDeal 83/83 + 10/10 (re-run 2026-12-22). AI log with 7 entries incl. Agentforce. **Real deploy: not done** | Deployment/*.txt; `docs/A12_AI_Prompt_Log.md`; A12_* screenshots | Second org (D11) + real deploy |
 
 ## Part B completion matrix
 
@@ -88,7 +87,7 @@ sf project deploy start -o QuickDealTarget -x manifest/package.xml -l RunSpecifi
 ```
 Do not use PlayArena.
 
-**2. A6/A12 Agentforce.** In QuickDeal Setup, open Agentforce for Admins (Einstein setup assistant) and ask it to draft, for example, the `Days_Open__c` formula. Paste the real prompt, the output and your review into the last row of `docs/Part_A_Written_Items.md` §A12.
+**2. A6/A12 Agentforce.** Done on 2026-12-22 with the Einstein Formula Assistant (see `docs/A12_AI_Prompt_Log.md`).
 
 **3. A2 files.** Copy your Accounts, Products, Orders and OrderItems CSVs, plus the 4 success files and 4 error files, into `QuickDeal/data/`. Commit them only if they hold synthetic data only.
 

@@ -23,14 +23,17 @@ Use **SOSL** for text search across many objects and fields at once (e.g. "Nova"
 - **Copado**: a DevOps platform on top of Git: **user stories** bundle the metadata for one change, **promotions** move stories through a **pipeline** (Dev → QA → UAT → Prod) with approvals, quality gates, back-promotion and audit trail; best for teams and regulated release management. (Copado was not used here – no trainer access.)
 
 ## A12 – Deployment record
-- Source: SFDX project `force-app/main/default`, manifest `manifest/package.xml` (Account object definition excluded so the target org's Account settings are not overwritten; `Account.Customer_Code__c` is included).
-- Second org: Developer Edition alias `PlayArena`.
-- Validation-only deploy (no changes made): **Succeeded**, 10/10 tests passed, coverage OrderTrigger 100%, OrderTriggerHandler 98%, InsufficientStockException 100%, OrderSummaryController 100%. Output: `evidence/A12_validation_PlayArena.txt`.
-- Actual deploy: **pending owner approval**. Command:
-  `sf project deploy start -o PlayArena -x manifest/package.xml -l RunSpecifiedTests -t OrderTriggerTest -t OrderSummaryControllerTest`
-- Data-only items are not metadata and are not deployed: users (A4), manual share, seed data, Sales Cloud records (scripts in `scripts/apex/`).
+- **Source:** SFDX project `force-app/main/default`, manifest `manifest/package.xml`. The Account object definition is excluded so the target org's Account settings are not overwritten; `Account.Customer_Code__c` is included.
+- **Validation runs** (check-only, no changes made):
+  - 2026-12-17 to a second Developer Edition org (`PlayArena`): succeeded, 10/10 tests (`evidence/A12_validation_PlayArena.txt`). That org belongs to another project, so no real deploy was made there.
+  - 2026-12-22 against `QuickDeal`: succeeded, 83/83 components, 10/10 tests. Coverage: OrderTrigger 100%, OrderTriggerHandler 98%, InsufficientStockException 100%, OrderSummaryController 100%. Evidence: `evidence/A12_validation_QuickDeal_2026-12-22.txt`; screenshot `A12_Validation_Detail.png`.
+- **Real deploy to a second org:** waiting for a target. QuickDeal is a Developer Edition org, which cannot create sandboxes. Once a new free Developer Edition org is authorised as `QuickDealTarget`, run:
+  `sf project deploy start -o QuickDealTarget -x manifest/package.xml -l RunSpecifiedTests -t OrderTriggerTest -t OrderSummaryControllerTest`
+- **Not deployed (data, not metadata):** users (A4), the manual share, seed data and Sales Cloud records. These were created with local helper scripts that are not published in the repository.
 
 ## A12 – AI-assisted development log
+Full log with prompts, outputs and reviews: `docs/A12_AI_Prompt_Log.md`.
+
 | ADLC stage | Tool | Prompt (summary) | What the AI produced | How it was checked / improved |
 |---|---|---|---|---|
 | Plan | Claude Code (VS Code) | Audit the SFDX project and `QuickDeal` org against the assessment before changing anything; don't recreate A1/A2; don't confuse standard Order/Product2 with Order__c/Product__c. | Retrieved metadata, record counts and control totals; list of naming differences (Order_Reference__c, Stock_Quantity__c, Discount_Percent__c is Percent). | Control totals compared with Section 2 (6 / 11 / 66 / 484,500 / 403,550) – all matched; kept existing names instead of renaming. |
@@ -38,4 +41,4 @@ Use **SOSL** for text search across many objects and fields at once (e.g. "Nova"
 | Build | Claude Code | Bulkified after-update handler for R6: ≤2 SOQL, 1 DML, running stock map, all-or-nothing per order, custom exception message format. | OrderTrigger, OrderTriggerHandler, InsufficientStockException. | Ran the 4 A7 scenarios against live data inside savepoints (rolled back): 110/190, Laptop 40/50 error with P003 unchanged, ORD-A ok / ORD-B 15/25 under partial success, no change on Submitted. |
 | Test | Claude Code | OrderTriggerTest with @TestSetup and the 5 required methods, meaningful assertions, ≥90% coverage. | 9 test methods incl. all-or-nothing, partial-success, no double deduction; Limits assertions in the 200-order test. | All pass; coverage trigger 100%, handler 98%. |
 | Deploy | Claude Code | Validate deployment of the whole project to the second org with tests. | Manifest + validation deploy. | Validation failed: OrderSummaryController (WITH USER_MODE) had no FLS in a fresh org because A1 field access had been granted only via UI. Fixed by source-tracking Admin field permissions; re-validation succeeded 10/10. |
-| Build (Flow) | Agentforce for Admins | *Pending – to be done by the trainee in the org UI (e.g. ask Agentforce to draft the Net Amount decision or the Days_Open formula) and recorded here with the actual prompt and review.* | | |
+| Build (Formula) | Agentforce / Einstein Formula Assistant (org formula editor, Days_Open__c) | `/* Return the number of whole days from Order Date (Order_Date__c, a Date field) until today. Return blank if Order Date is blank. */`, then **Fix Formula** | `IF (ISBLANK (Order_Date__c), NULL, TODAY () - Order_Date__c)` | Check Syntax: no errors. Redundant, because the field treats blanks as blanks, so `TODAY() - Order_Date__c` already returns blank. Kept the existing formula; not saved. Screenshots `A6_A12_Agentforce_*.png`. |

@@ -1,0 +1,15 @@
+A12 check-only validation of the full manifest (no metadata deployed)
+Command: sf project deploy validate -o QuickDeal -x manifest/package.xml -l RunSpecifiedTests -t OrderTriggerTest -t OrderSummaryControllerTest
+Run: 2026-12-22 (org alias QuickDeal; username omitted)
+
+Deploy ID:   0Afg800000RBTMcCAP
+Status:      Succeeded  (checkOnly=True)
+Components:  83/83, errors 0
+Tests:       10/10 passed, errors 0
+Completed:   2026-12-22T07:04:50.000Z
+
+Code coverage:
+  OrderSummaryController: 100%
+  OrderTrigger: 100%
+  OrderTriggerHandler: 98%
+  InsufficientStockException: 100%
