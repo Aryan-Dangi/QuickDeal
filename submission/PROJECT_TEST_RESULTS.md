@@ -38,5 +38,5 @@
 - B2, B3, B4, B6 and B8 outputs: `submission/evidence/Part_B/`
 
 ## Not tested (and why)
-- A12 real deployment: there is no second org yet (D11).
+- A12 real deployment: done 2026-12-22 to QuickDealTarget (new Dev Edition org), deploy 0Affj00000egQezCAE, 83/83 components, 10/10 tests.
 - Part B live S1 to S11 CLI run: blocked by the environment. The same steps pass in the integration test `ScenarioS1toS11Test`.

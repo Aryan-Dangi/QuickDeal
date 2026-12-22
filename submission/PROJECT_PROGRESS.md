@@ -31,6 +31,7 @@
 12. **39 screenshots captured** into `submission/evidence/Screenshots/` (README lists what is covered and what is not).
 13. **A12:** confirmed that Developer Edition cannot create sandboxes (D11).
 14. **Part B:** the blocker affects all `.sql` files (D13). `PART_B_SUMMARY.md` §5 updated.
+15. **A12:** real deploy on 2026-12-22 to the new Developer Edition org `QuickDealTarget`. Validation 0Affj00000egKo5CAE, then deploy 0Affj00000egQezCAE: 83/83 components, 10/10 tests. A first attempt stayed Pending in the Salesforce queue, so it was cancelled; nothing was applied. 4 screenshots.
 
 ## Open
 See "Outstanding manual tasks" in `FINAL_SUBMISSION_REPORT.md`.

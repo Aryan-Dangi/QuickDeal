@@ -51,13 +51,13 @@ Every prompt carried:
 | AI output | 9 trigger test methods (including all-or-nothing, partial success, no double deduction, 200-order bulk with Limits checks) and 5 security tests. |
 | Review | The **first deploy of the security tests failed 4/5**: criteria-based sharing rules aren't calculated inside Apex tests. Removed that assertion, documented why, and proved the sharing rule with live data instead (`Part_A/A4_sharing_rule_check.txt`). Final run: 15/15; coverage trigger 100%, handler 98%. Evidence: `Testing/A4_A8_A11_apex_tests_2026-12-21.txt`. |
 
-## 5. Deploy: validation to a second org, then re-validation
+## 5. Deploy: validation, then real deploy to a second org
 | | |
 |---|---|
 | Tool | Claude in VS Code |
 | Prompt | "Validate deploying the whole project with the manifest, running OrderTriggerTest and OrderSummaryControllerTest. Validation only: don't deploy into an org that belongs to another project." |
 | AI output | `manifest/package.xml` and `sf project deploy validate` runs. |
-| Review | The first validation **failed**: OrderSummaryController uses `WITH USER_MODE`, and field access in a fresh org had only been granted through the UI. Fixed by source-tracking the Admin field permissions; re-validation succeeded 10/10. Re-validated against QuickDeal on 2026-12-22: 83/83 components, 10/10 tests, check-only. Evidence: `Deployment/A12_validation_QuickDeal_2026-12-22.txt`, screenshot `A12_Validation_Detail.png`. |
+| Review | The first validation **failed**: OrderSummaryController uses `WITH USER_MODE`, and field access in a fresh org had only been granted through the UI. Fixed by source-tracking the Admin field permissions; re-validation succeeded 10/10. Re-validated against QuickDeal on 2026-12-22: 83/83 components, 10/10 tests, check-only. Evidence: `Deployment/A12_validation_QuickDeal_2026-12-22.txt`, screenshot `A12_Validation_Detail.png`. Real deploy to the new Developer Edition org `QuickDealTarget` on 2026-12-22: 0Affj00000egQezCAE succeeded, 83/83 components, 10/10 tests. A first attempt stayed in the Salesforce queue as Pending, so I cancelled it and ran the deploy again. Evidence: `Deployment/A12_deploy_QuickDealTarget.txt`. |
 
 ## 6. Monitor / Verify: genuine UI evidence
 | | |

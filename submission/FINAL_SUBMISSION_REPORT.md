@@ -1,17 +1,16 @@
 # QuickDeal Mini Project: Final Submission Report
 
-**Status date:** 2026-12-21
-**Repos:** `C:\SalesforceProjects\QuickDeal` (Part A, SFDX) and `C:\SalesforceProjects\quickdeal-orders` (Part B, Python + SQLite). Both are local git repos and **not yet on GitHub**.
+**Status date:** 2026-12-22
+**Repos:** `C:\SalesforceProjects\QuickDeal` (Part A, SFDX) and `C:\SalesforceProjects\quickdeal-orders` (Part B, Python + SQLite). Both are on GitHub as private repos (github.com/Aryan-Dangi/QuickDeal and github.com/Aryan-Dangi/quickdeal-orders).
 **Org:** alias `QuickDeal` (Developer Edition).
 
 ## Readiness verdict
 
-**Not 100% complete.** All buildable code and configuration is implemented and verified by real runs, including the A6 Cancel flow in the UI. 39 genuine screenshots are captured. What remains needs the trainee or IT:
-- a second org for the A12 deploy (no sandbox is possible in Developer Edition)
-- the A2 CSV and result files
-- the GitHub push
-
-Estimate: Part A is about 95% evidenced and Part B is complete. The tasks are listed below.
+**Complete except the A2 files.** All code and configuration is built and verified by real runs.
+- 49 genuine Part A screenshots and 19 Part B screenshots.
+- A12 real deploy to a second org done (QuickDealTarget, 83/83, 10/10).
+- Part B live S1–S11 run done.
+- Still needs the trainee: the A2 CSV and result files.
 
 ---
 
@@ -30,7 +29,7 @@ Estimate: Part A is about 95% evidenced and Part B is complete. The tasks are li
 | A9 SOQL/SOSL/GraphQL | 2 | Yes | Yes | Part_A/A9_query_results.txt; written items §A9; A9_DevConsole_* screenshots | — |
 | A10 Reports, dashboard, Sales Cloud | 4 | Yes | Yes | Part_A/A10_*.txt; A10_* screenshots | — |
 | A11 Lightning page + LWC | 3 | Yes | Controller yes (100%); page checked visually (ORD-1001/1002/1004) | Part_A/A11_controller_check.txt; A11_* screenshots | — |
-| A12 Deployment + AI log | 4 | Yes | Check-only: PlayArena 10/10; QuickDeal 83/83 + 10/10 (re-run 2026-12-22). AI log with 7 entries incl. Agentforce. **Real deploy: not done** | Deployment/*.txt; `docs/A12_AI_Prompt_Log.md`; A12_* screenshots | Second org (D11) + real deploy |
+| A12 Deployment + AI log | 4 | Yes | Check-only: PlayArena 10/10; QuickDeal 83/83 + 10/10 (re-run 2026-12-22). AI log with 7 entries incl. Agentforce. **Real deploy done 2026-12-22 to new Dev Edition org QuickDealTarget: 0Affj00000egQezCAE, 83/83, 10/10** | Deployment/*.txt; `docs/A12_AI_Prompt_Log.md`; A12_* screenshots | Second org (D11) + real deploy |
 
 ## Part B completion matrix
 
@@ -77,15 +76,7 @@ Tracking: `PROJECT_AUDIT_BEFORE_EXECUTION.md`, `PROJECT_PROGRESS.md`, `PROJECT_D
 
 ## Outstanding manual tasks (in this order)
 
-**1. A12 second org (your choice; nothing has been created).** QuickDeal is a Developer Edition org, so it cannot have sandboxes (D11). Pick one:
-- **(Recommended) New free Developer Edition org:** sign up at developer.salesforce.com/signup with a new username, verify the email, then run `sf org login web -a QuickDealTarget` and log in.
-- **Scratch org:** QuickDeal Setup > Dev Hub > Enable (this cannot be undone), then `sf org create scratch -v QuickDeal -a QuickDealTarget -f config/project-scratch-def.json`.
-
-Then tell Claude. Claude will run the following and save the real output to `submission/evidence/Deployment/A12_deploy_QuickDealTarget.txt`:
-```
-sf project deploy start -o QuickDealTarget -x manifest/package.xml -l RunSpecifiedTests -t OrderTriggerTest -t OrderSummaryControllerTest
-```
-Do not use PlayArena.
+**1. A12 second org.** Done on 2026-12-22. A new free Developer Edition org was authorised as `QuickDealTarget`, and the real CLI deploy succeeded (83/83, 10/10). See `submission/evidence/Deployment/A12_deploy_QuickDealTarget.txt`. PlayArena was not used.
 
 **2. A6/A12 Agentforce.** Done on 2026-12-22 with the Einstein Formula Assistant (see `docs/A12_AI_Prompt_Log.md`).
 

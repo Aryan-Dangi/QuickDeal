@@ -1,0 +1,37 @@
+A12 real deployment to a second org with the Salesforce CLI
+Target:  QuickDealTarget, a new free Developer Edition org (org ID 00Dfj00000ufRlZEAU), separate from the QuickDeal build org
+Command: sf project deploy start -o QuickDealTarget -x manifest/package.xml -l RunSpecifiedTests -t OrderTriggerTest -t OrderSummaryControllerTest -w 30 --concise
+Run:     2026-12-22 (username masked as <org-username>)
+
+Step 1, check-only validation in the target org first
+  Deploy ID 0Affj00000egKo5CAE: Succeeded (checkOnly), 83/83 components, 10/10 tests
+
+Step 2, real deploy
+  1st attempt, 0Affj00000egMrVCAU: left in the Salesforce queue as Pending for about 18 minutes and never started,
+     so I cancelled it with sf project deploy cancel. Deployment Status shows "Deploy: Canceled"; nothing was applied.
+  2nd attempt, 0Affj00000egQezCAE: the real deploy
+
+CLI output (2nd attempt):
+  Deploying v68.0 metadata to <org-username> using the v68.0 SOAP API.
+  Preparing 318ms
+  Waiting for the org to respond 12m 3.75s
+  Deploying Metadata 36.17s   Components: 83/83 (100%)
+  Running Tests 9.58s         Successful: 10/10 (100%)
+  Status: Succeeded
+  Deploy ID: 0Affj00000egQezCAE
+  Target Org: <org-username>
+  Elapsed Time: 12m 49.72s
+  Test Results Summary: Passing 10, Failing 0, Total 10
+
+sf project deploy report --job-id 0Affj00000egQezCAE:
+  status Succeeded, checkOnly false, components 83/83, component errors 0, tests 10/10, test errors 0
+  completed 2026-12-22T09:26:43Z
+  Code coverage: OrderTrigger 100%, InsufficientStockException 100%, OrderTriggerHandler 98%, OrderSummaryController 100%
+
+Post-deploy check in the target org (SOQL):
+  Custom objects: Order__c, Order_Item__c, Product__c
+  Apex classes: InsufficientStockException, OrderSummaryController, OrderSummaryControllerTest, OrderTriggerHandler, OrderTriggerTest (Active)
+  Trigger: OrderTrigger on Order__c (Active)
+
+Screenshots: A12_Deploy_Second_Org_CLI.png, A12_Target_Deployment_Status.png, A12_Target_Deploy_Detail.png, A12_Target_Org_Deployed_Metadata.png
+Not deployed (data, not metadata): users, the manual share and seed records.

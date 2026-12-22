@@ -27,8 +27,12 @@ Use **SOSL** for text search across many objects and fields at once (e.g. "Nova"
 - **Validation runs** (check-only, no changes made):
   - 2026-12-17 to a second Developer Edition org (`PlayArena`): succeeded, 10/10 tests (`evidence/A12_validation_PlayArena.txt`). That org belongs to another project, so no real deploy was made there.
   - 2026-12-22 against `QuickDeal`: succeeded, 83/83 components, 10/10 tests. Coverage: OrderTrigger 100%, OrderTriggerHandler 98%, InsufficientStockException 100%, OrderSummaryController 100%. Evidence: `evidence/A12_validation_QuickDeal_2026-12-22.txt`; screenshot `A12_Validation_Detail.png`.
-- **Real deploy to a second org:** waiting for a target. QuickDeal is a Developer Edition org, which cannot create sandboxes. Once a new free Developer Edition org is authorised as `QuickDealTarget`, run:
-  `sf project deploy start -o QuickDealTarget -x manifest/package.xml -l RunSpecifiedTests -t OrderTriggerTest -t OrderSummaryControllerTest`
+- **Real deploy to a second org: done 2026-12-22.** QuickDeal is a Developer Edition org and cannot create sandboxes, so a new free Developer Edition org was authorised as `QuickDealTarget`.
+  - Validated first (check-only 0Affj00000egKo5CAE: 83/83, 10/10).
+  - Then `sf project deploy start -o QuickDealTarget -x manifest/package.xml -l RunSpecifiedTests -t OrderTriggerTest -t OrderSummaryControllerTest`.
+  - Deploy ID 0Affj00000egQezCAE: **Succeeded, 83/83 components, 10/10 tests**. Coverage: trigger 100%, handler 98%, controller 100%, exception 100%.
+  - A first attempt stayed in the Salesforce queue as Pending and never started, so it was cancelled; nothing was applied.
+  - Evidence: `submission/evidence/Deployment/A12_deploy_QuickDealTarget.txt`; screenshots A12_Deploy_Second_Org_CLI.png, A12_Target_Deployment_Status.png, A12_Target_Deploy_Detail.png, A12_Target_Org_Deployed_Metadata.png.
 - **Not deployed (data, not metadata):** users (A4), the manual share, seed data and Sales Cloud records. These were created with local helper scripts that are not published in the repository.
 
 ## A12 – AI-assisted development log
